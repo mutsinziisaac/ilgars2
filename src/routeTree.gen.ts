@@ -9,38 +9,979 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as LoginRouteImport } from './routes/login'
+import { Route as PortalRouteRouteImport } from './routes/portal/route'
+import { Route as AdminRouteRouteImport } from './routes/admin/route'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as PortalIndexRouteImport } from './routes/portal/index'
+import { Route as AdminIndexRouteImport } from './routes/admin/index'
+import { Route as PortalTransportRouteRouteImport } from './routes/portal/transport/route'
+import { Route as PortalSanitationRouteRouteImport } from './routes/portal/sanitation/route'
+import { Route as PortalPropertyRouteRouteImport } from './routes/portal/property/route'
+import { Route as PortalProfileRouteRouteImport } from './routes/portal/profile/route'
+import { Route as PortalPermitsRouteRouteImport } from './routes/portal/permits/route'
+import { Route as PortalPaymentsRouteRouteImport } from './routes/portal/payments/route'
+import { Route as PortalParkingRouteRouteImport } from './routes/portal/parking/route'
+import { Route as PortalNaturalResourcesRouteRouteImport } from './routes/portal/natural-resources/route'
+import { Route as PortalLicensesRouteRouteImport } from './routes/portal/licenses/route'
+import { Route as PortalApplicationsRouteRouteImport } from './routes/portal/applications/route'
+import { Route as AdminUsersRouteRouteImport } from './routes/admin/users/route'
+import { Route as AdminTransportRouteRouteImport } from './routes/admin/transport/route'
+import { Route as AdminSanitationRouteRouteImport } from './routes/admin/sanitation/route'
+import { Route as AdminRevenueRouteRouteImport } from './routes/admin/revenue/route'
+import { Route as AdminPropertyRouteRouteImport } from './routes/admin/property/route'
+import { Route as AdminPaymentsRouteRouteImport } from './routes/admin/payments/route'
+import { Route as AdminParkingRouteRouteImport } from './routes/admin/parking/route'
+import { Route as AdminNaturalResourcesRouteRouteImport } from './routes/admin/natural-resources/route'
+import { Route as AdminLicensingRouteRouteImport } from './routes/admin/licensing/route'
+import { Route as AdminIntegrationRouteRouteImport } from './routes/admin/integration/route'
+import { Route as AdminEnforcementRouteRouteImport } from './routes/admin/enforcement/route'
+import { Route as AdminDocumentsRouteRouteImport } from './routes/admin/documents/route'
+import { Route as AdminAdminUnitsRouteRouteImport } from './routes/admin/admin-units/route'
+import { Route as PortalTransportIndexRouteImport } from './routes/portal/transport/index'
+import { Route as PortalSanitationIndexRouteImport } from './routes/portal/sanitation/index'
+import { Route as PortalPropertyIndexRouteImport } from './routes/portal/property/index'
+import { Route as PortalProfileIndexRouteImport } from './routes/portal/profile/index'
+import { Route as PortalPermitsIndexRouteImport } from './routes/portal/permits/index'
+import { Route as PortalPaymentsIndexRouteImport } from './routes/portal/payments/index'
+import { Route as PortalParkingIndexRouteImport } from './routes/portal/parking/index'
+import { Route as PortalNaturalResourcesIndexRouteImport } from './routes/portal/natural-resources/index'
+import { Route as PortalLicensesIndexRouteImport } from './routes/portal/licenses/index'
+import { Route as PortalApplicationsIndexRouteImport } from './routes/portal/applications/index'
+import { Route as AdminUsersIndexRouteImport } from './routes/admin/users/index'
+import { Route as AdminTransportIndexRouteImport } from './routes/admin/transport/index'
+import { Route as AdminSanitationIndexRouteImport } from './routes/admin/sanitation/index'
+import { Route as AdminRevenueIndexRouteImport } from './routes/admin/revenue/index'
+import { Route as AdminPropertyIndexRouteImport } from './routes/admin/property/index'
+import { Route as AdminPaymentsIndexRouteImport } from './routes/admin/payments/index'
+import { Route as AdminParkingIndexRouteImport } from './routes/admin/parking/index'
+import { Route as AdminNaturalResourcesIndexRouteImport } from './routes/admin/natural-resources/index'
+import { Route as AdminLicensingIndexRouteImport } from './routes/admin/licensing/index'
+import { Route as AdminIntegrationIndexRouteImport } from './routes/admin/integration/index'
+import { Route as AdminEnforcementIndexRouteImport } from './routes/admin/enforcement/index'
+import { Route as AdminDocumentsIndexRouteImport } from './routes/admin/documents/index'
+import { Route as AdminAdminUnitsIndexRouteImport } from './routes/admin/admin-units/index'
+import { Route as PortalTransportApplyRouteImport } from './routes/portal/transport/apply'
+import { Route as PortalPropertyTransfersRouteImport } from './routes/portal/property/transfers'
+import { Route as PortalPropertyTitlesRouteImport } from './routes/portal/property/titles'
+import { Route as PortalPropertyRentRouteImport } from './routes/portal/property/rent'
+import { Route as PortalPropertyRegisterRouteImport } from './routes/portal/property/register'
+import { Route as PortalPropertyOccupationPermitsRouteImport } from './routes/portal/property/occupation-permits'
+import { Route as PortalPropertyGroundRentRouteImport } from './routes/portal/property/ground-rent'
+import { Route as PortalPropertyGarbageRouteImport } from './routes/portal/property/garbage'
+import { Route as PortalPermitsApplyRouteImport } from './routes/portal/permits/apply'
+import { Route as PortalPermitsPermitIdRouteImport } from './routes/portal/permits/$permitId'
+import { Route as PortalLicensesApplyRouteImport } from './routes/portal/licenses/apply'
+import { Route as PortalLicensesLicenseIdRouteImport } from './routes/portal/licenses/$licenseId'
+import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
+import { Route as AdminUsersComplianceRemindersRouteImport } from './routes/admin/users/compliance-reminders'
+import { Route as AdminUsersUserIdRouteImport } from './routes/admin/users/$userId'
+import { Route as AdminLicensingCreateRouteImport } from './routes/admin/licensing/create'
+import { Route as AdminLicensingTypeIdRouteImport } from './routes/admin/licensing/$typeId'
+import { Route as AdminIntegrationIntegrationIdRouteImport } from './routes/admin/integration/$integrationId'
+import { Route as AdminEnforcementNewOffenseRouteImport } from './routes/admin/enforcement/new-offense'
+import { Route as AdminEnforcementCaseIdRouteImport } from './routes/admin/enforcement/$caseId'
+import { Route as AdminAdminUnitsCreateRouteImport } from './routes/admin/admin-units/create'
+import { Route as AdminAdminUnitsUnitIdRouteImport } from './routes/admin/admin-units/$unitId'
+import { Route as AdminUsersWorkflowsIndexRouteImport } from './routes/admin/users/workflows/index'
+import { Route as AdminLicensingApplicationsIndexRouteImport } from './routes/admin/licensing/applications/index'
+import { Route as AdminAdminUnitsStationsIndexRouteImport } from './routes/admin/admin-units/stations/index'
+import { Route as AdminLicensingApplicationsApplicationIdRouteImport } from './routes/admin/licensing/applications/$applicationId'
+import { Route as AdminAdminUnitsStationsCreateRouteImport } from './routes/admin/admin-units/stations/create'
+import { Route as AdminAdminUnitsStationsStationIdRouteImport } from './routes/admin/admin-units/stations/$stationId'
 
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const PortalRouteRoute = PortalRouteRouteImport.update({
+  id: '/portal',
+  path: '/portal',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRouteRoute = AdminRouteRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PortalIndexRoute = PortalIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const PortalTransportRouteRoute = PortalTransportRouteRouteImport.update({
+  id: '/transport',
+  path: '/transport',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalSanitationRouteRoute = PortalSanitationRouteRouteImport.update({
+  id: '/sanitation',
+  path: '/sanitation',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalPropertyRouteRoute = PortalPropertyRouteRouteImport.update({
+  id: '/property',
+  path: '/property',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalProfileRouteRoute = PortalProfileRouteRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalPermitsRouteRoute = PortalPermitsRouteRouteImport.update({
+  id: '/permits',
+  path: '/permits',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalPaymentsRouteRoute = PortalPaymentsRouteRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalParkingRouteRoute = PortalParkingRouteRouteImport.update({
+  id: '/parking',
+  path: '/parking',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalNaturalResourcesRouteRoute =
+  PortalNaturalResourcesRouteRouteImport.update({
+    id: '/natural-resources',
+    path: '/natural-resources',
+    getParentRoute: () => PortalRouteRoute,
+  } as any)
+const PortalLicensesRouteRoute = PortalLicensesRouteRouteImport.update({
+  id: '/licenses',
+  path: '/licenses',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const PortalApplicationsRouteRoute = PortalApplicationsRouteRouteImport.update({
+  id: '/applications',
+  path: '/applications',
+  getParentRoute: () => PortalRouteRoute,
+} as any)
+const AdminUsersRouteRoute = AdminUsersRouteRouteImport.update({
+  id: '/users',
+  path: '/users',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminTransportRouteRoute = AdminTransportRouteRouteImport.update({
+  id: '/transport',
+  path: '/transport',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminSanitationRouteRoute = AdminSanitationRouteRouteImport.update({
+  id: '/sanitation',
+  path: '/sanitation',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminRevenueRouteRoute = AdminRevenueRouteRouteImport.update({
+  id: '/revenue',
+  path: '/revenue',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPropertyRouteRoute = AdminPropertyRouteRouteImport.update({
+  id: '/property',
+  path: '/property',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminPaymentsRouteRoute = AdminPaymentsRouteRouteImport.update({
+  id: '/payments',
+  path: '/payments',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminParkingRouteRoute = AdminParkingRouteRouteImport.update({
+  id: '/parking',
+  path: '/parking',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminNaturalResourcesRouteRoute =
+  AdminNaturalResourcesRouteRouteImport.update({
+    id: '/natural-resources',
+    path: '/natural-resources',
+    getParentRoute: () => AdminRouteRoute,
+  } as any)
+const AdminLicensingRouteRoute = AdminLicensingRouteRouteImport.update({
+  id: '/licensing',
+  path: '/licensing',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminIntegrationRouteRoute = AdminIntegrationRouteRouteImport.update({
+  id: '/integration',
+  path: '/integration',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminEnforcementRouteRoute = AdminEnforcementRouteRouteImport.update({
+  id: '/enforcement',
+  path: '/enforcement',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminDocumentsRouteRoute = AdminDocumentsRouteRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const AdminAdminUnitsRouteRoute = AdminAdminUnitsRouteRouteImport.update({
+  id: '/admin-units',
+  path: '/admin-units',
+  getParentRoute: () => AdminRouteRoute,
+} as any)
+const PortalTransportIndexRoute = PortalTransportIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalTransportRouteRoute,
+} as any)
+const PortalSanitationIndexRoute = PortalSanitationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalSanitationRouteRoute,
+} as any)
+const PortalPropertyIndexRoute = PortalPropertyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalProfileIndexRoute = PortalProfileIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalProfileRouteRoute,
+} as any)
+const PortalPermitsIndexRoute = PortalPermitsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalPermitsRouteRoute,
+} as any)
+const PortalPaymentsIndexRoute = PortalPaymentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalPaymentsRouteRoute,
+} as any)
+const PortalParkingIndexRoute = PortalParkingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalParkingRouteRoute,
+} as any)
+const PortalNaturalResourcesIndexRoute =
+  PortalNaturalResourcesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => PortalNaturalResourcesRouteRoute,
+  } as any)
+const PortalLicensesIndexRoute = PortalLicensesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalLicensesRouteRoute,
+} as any)
+const PortalApplicationsIndexRoute = PortalApplicationsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => PortalApplicationsRouteRoute,
+} as any)
+const AdminUsersIndexRoute = AdminUsersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminUsersRouteRoute,
+} as any)
+const AdminTransportIndexRoute = AdminTransportIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminTransportRouteRoute,
+} as any)
+const AdminSanitationIndexRoute = AdminSanitationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminSanitationRouteRoute,
+} as any)
+const AdminRevenueIndexRoute = AdminRevenueIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRevenueRouteRoute,
+} as any)
+const AdminPropertyIndexRoute = AdminPropertyIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminPropertyRouteRoute,
+} as any)
+const AdminPaymentsIndexRoute = AdminPaymentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminPaymentsRouteRoute,
+} as any)
+const AdminParkingIndexRoute = AdminParkingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminParkingRouteRoute,
+} as any)
+const AdminNaturalResourcesIndexRoute =
+  AdminNaturalResourcesIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AdminNaturalResourcesRouteRoute,
+  } as any)
+const AdminLicensingIndexRoute = AdminLicensingIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminLicensingRouteRoute,
+} as any)
+const AdminIntegrationIndexRoute = AdminIntegrationIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminIntegrationRouteRoute,
+} as any)
+const AdminEnforcementIndexRoute = AdminEnforcementIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminEnforcementRouteRoute,
+} as any)
+const AdminDocumentsIndexRoute = AdminDocumentsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminDocumentsRouteRoute,
+} as any)
+const AdminAdminUnitsIndexRoute = AdminAdminUnitsIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminAdminUnitsRouteRoute,
+} as any)
+const PortalTransportApplyRoute = PortalTransportApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => PortalTransportRouteRoute,
+} as any)
+const PortalPropertyTransfersRoute = PortalPropertyTransfersRouteImport.update({
+  id: '/transfers',
+  path: '/transfers',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalPropertyTitlesRoute = PortalPropertyTitlesRouteImport.update({
+  id: '/titles',
+  path: '/titles',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalPropertyRentRoute = PortalPropertyRentRouteImport.update({
+  id: '/rent',
+  path: '/rent',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalPropertyRegisterRoute = PortalPropertyRegisterRouteImport.update({
+  id: '/register',
+  path: '/register',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalPropertyOccupationPermitsRoute =
+  PortalPropertyOccupationPermitsRouteImport.update({
+    id: '/occupation-permits',
+    path: '/occupation-permits',
+    getParentRoute: () => PortalPropertyRouteRoute,
+  } as any)
+const PortalPropertyGroundRentRoute =
+  PortalPropertyGroundRentRouteImport.update({
+    id: '/ground-rent',
+    path: '/ground-rent',
+    getParentRoute: () => PortalPropertyRouteRoute,
+  } as any)
+const PortalPropertyGarbageRoute = PortalPropertyGarbageRouteImport.update({
+  id: '/garbage',
+  path: '/garbage',
+  getParentRoute: () => PortalPropertyRouteRoute,
+} as any)
+const PortalPermitsApplyRoute = PortalPermitsApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => PortalPermitsRouteRoute,
+} as any)
+const PortalPermitsPermitIdRoute = PortalPermitsPermitIdRouteImport.update({
+  id: '/$permitId',
+  path: '/$permitId',
+  getParentRoute: () => PortalPermitsRouteRoute,
+} as any)
+const PortalLicensesApplyRoute = PortalLicensesApplyRouteImport.update({
+  id: '/apply',
+  path: '/apply',
+  getParentRoute: () => PortalLicensesRouteRoute,
+} as any)
+const PortalLicensesLicenseIdRoute = PortalLicensesLicenseIdRouteImport.update({
+  id: '/$licenseId',
+  path: '/$licenseId',
+  getParentRoute: () => PortalLicensesRouteRoute,
+} as any)
+const AdminUsersCreateRoute = AdminUsersCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => AdminUsersRouteRoute,
+} as any)
+const AdminUsersComplianceRemindersRoute =
+  AdminUsersComplianceRemindersRouteImport.update({
+    id: '/compliance-reminders',
+    path: '/compliance-reminders',
+    getParentRoute: () => AdminUsersRouteRoute,
+  } as any)
+const AdminUsersUserIdRoute = AdminUsersUserIdRouteImport.update({
+  id: '/$userId',
+  path: '/$userId',
+  getParentRoute: () => AdminUsersRouteRoute,
+} as any)
+const AdminLicensingCreateRoute = AdminLicensingCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => AdminLicensingRouteRoute,
+} as any)
+const AdminLicensingTypeIdRoute = AdminLicensingTypeIdRouteImport.update({
+  id: '/$typeId',
+  path: '/$typeId',
+  getParentRoute: () => AdminLicensingRouteRoute,
+} as any)
+const AdminIntegrationIntegrationIdRoute =
+  AdminIntegrationIntegrationIdRouteImport.update({
+    id: '/$integrationId',
+    path: '/$integrationId',
+    getParentRoute: () => AdminIntegrationRouteRoute,
+  } as any)
+const AdminEnforcementNewOffenseRoute =
+  AdminEnforcementNewOffenseRouteImport.update({
+    id: '/new-offense',
+    path: '/new-offense',
+    getParentRoute: () => AdminEnforcementRouteRoute,
+  } as any)
+const AdminEnforcementCaseIdRoute = AdminEnforcementCaseIdRouteImport.update({
+  id: '/$caseId',
+  path: '/$caseId',
+  getParentRoute: () => AdminEnforcementRouteRoute,
+} as any)
+const AdminAdminUnitsCreateRoute = AdminAdminUnitsCreateRouteImport.update({
+  id: '/create',
+  path: '/create',
+  getParentRoute: () => AdminAdminUnitsRouteRoute,
+} as any)
+const AdminAdminUnitsUnitIdRoute = AdminAdminUnitsUnitIdRouteImport.update({
+  id: '/$unitId',
+  path: '/$unitId',
+  getParentRoute: () => AdminAdminUnitsRouteRoute,
+} as any)
+const AdminUsersWorkflowsIndexRoute =
+  AdminUsersWorkflowsIndexRouteImport.update({
+    id: '/workflows/',
+    path: '/workflows/',
+    getParentRoute: () => AdminUsersRouteRoute,
+  } as any)
+const AdminLicensingApplicationsIndexRoute =
+  AdminLicensingApplicationsIndexRouteImport.update({
+    id: '/applications/',
+    path: '/applications/',
+    getParentRoute: () => AdminLicensingRouteRoute,
+  } as any)
+const AdminAdminUnitsStationsIndexRoute =
+  AdminAdminUnitsStationsIndexRouteImport.update({
+    id: '/stations/',
+    path: '/stations/',
+    getParentRoute: () => AdminAdminUnitsRouteRoute,
+  } as any)
+const AdminLicensingApplicationsApplicationIdRoute =
+  AdminLicensingApplicationsApplicationIdRouteImport.update({
+    id: '/applications/$applicationId',
+    path: '/applications/$applicationId',
+    getParentRoute: () => AdminLicensingRouteRoute,
+  } as any)
+const AdminAdminUnitsStationsCreateRoute =
+  AdminAdminUnitsStationsCreateRouteImport.update({
+    id: '/stations/create',
+    path: '/stations/create',
+    getParentRoute: () => AdminAdminUnitsRouteRoute,
+  } as any)
+const AdminAdminUnitsStationsStationIdRoute =
+  AdminAdminUnitsStationsStationIdRouteImport.update({
+    id: '/stations/$stationId',
+    path: '/stations/$stationId',
+    getParentRoute: () => AdminAdminUnitsRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/portal': typeof PortalRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/admin/admin-units': typeof AdminAdminUnitsRouteRouteWithChildren
+  '/admin/documents': typeof AdminDocumentsRouteRouteWithChildren
+  '/admin/enforcement': typeof AdminEnforcementRouteRouteWithChildren
+  '/admin/integration': typeof AdminIntegrationRouteRouteWithChildren
+  '/admin/licensing': typeof AdminLicensingRouteRouteWithChildren
+  '/admin/natural-resources': typeof AdminNaturalResourcesRouteRouteWithChildren
+  '/admin/parking': typeof AdminParkingRouteRouteWithChildren
+  '/admin/payments': typeof AdminPaymentsRouteRouteWithChildren
+  '/admin/property': typeof AdminPropertyRouteRouteWithChildren
+  '/admin/revenue': typeof AdminRevenueRouteRouteWithChildren
+  '/admin/sanitation': typeof AdminSanitationRouteRouteWithChildren
+  '/admin/transport': typeof AdminTransportRouteRouteWithChildren
+  '/admin/users': typeof AdminUsersRouteRouteWithChildren
+  '/portal/applications': typeof PortalApplicationsRouteRouteWithChildren
+  '/portal/licenses': typeof PortalLicensesRouteRouteWithChildren
+  '/portal/natural-resources': typeof PortalNaturalResourcesRouteRouteWithChildren
+  '/portal/parking': typeof PortalParkingRouteRouteWithChildren
+  '/portal/payments': typeof PortalPaymentsRouteRouteWithChildren
+  '/portal/permits': typeof PortalPermitsRouteRouteWithChildren
+  '/portal/profile': typeof PortalProfileRouteRouteWithChildren
+  '/portal/property': typeof PortalPropertyRouteRouteWithChildren
+  '/portal/sanitation': typeof PortalSanitationRouteRouteWithChildren
+  '/portal/transport': typeof PortalTransportRouteRouteWithChildren
+  '/admin/': typeof AdminIndexRoute
+  '/portal/': typeof PortalIndexRoute
+  '/admin/admin-units/$unitId': typeof AdminAdminUnitsUnitIdRoute
+  '/admin/admin-units/create': typeof AdminAdminUnitsCreateRoute
+  '/admin/enforcement/$caseId': typeof AdminEnforcementCaseIdRoute
+  '/admin/enforcement/new-offense': typeof AdminEnforcementNewOffenseRoute
+  '/admin/integration/$integrationId': typeof AdminIntegrationIntegrationIdRoute
+  '/admin/licensing/$typeId': typeof AdminLicensingTypeIdRoute
+  '/admin/licensing/create': typeof AdminLicensingCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/admin/users/compliance-reminders': typeof AdminUsersComplianceRemindersRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+  '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
+  '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
+  '/portal/permits/apply': typeof PortalPermitsApplyRoute
+  '/portal/property/garbage': typeof PortalPropertyGarbageRoute
+  '/portal/property/ground-rent': typeof PortalPropertyGroundRentRoute
+  '/portal/property/occupation-permits': typeof PortalPropertyOccupationPermitsRoute
+  '/portal/property/register': typeof PortalPropertyRegisterRoute
+  '/portal/property/rent': typeof PortalPropertyRentRoute
+  '/portal/property/titles': typeof PortalPropertyTitlesRoute
+  '/portal/property/transfers': typeof PortalPropertyTransfersRoute
+  '/portal/transport/apply': typeof PortalTransportApplyRoute
+  '/admin/admin-units/': typeof AdminAdminUnitsIndexRoute
+  '/admin/documents/': typeof AdminDocumentsIndexRoute
+  '/admin/enforcement/': typeof AdminEnforcementIndexRoute
+  '/admin/integration/': typeof AdminIntegrationIndexRoute
+  '/admin/licensing/': typeof AdminLicensingIndexRoute
+  '/admin/natural-resources/': typeof AdminNaturalResourcesIndexRoute
+  '/admin/parking/': typeof AdminParkingIndexRoute
+  '/admin/payments/': typeof AdminPaymentsIndexRoute
+  '/admin/property/': typeof AdminPropertyIndexRoute
+  '/admin/revenue/': typeof AdminRevenueIndexRoute
+  '/admin/sanitation/': typeof AdminSanitationIndexRoute
+  '/admin/transport/': typeof AdminTransportIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/portal/applications/': typeof PortalApplicationsIndexRoute
+  '/portal/licenses/': typeof PortalLicensesIndexRoute
+  '/portal/natural-resources/': typeof PortalNaturalResourcesIndexRoute
+  '/portal/parking/': typeof PortalParkingIndexRoute
+  '/portal/payments/': typeof PortalPaymentsIndexRoute
+  '/portal/permits/': typeof PortalPermitsIndexRoute
+  '/portal/profile/': typeof PortalProfileIndexRoute
+  '/portal/property/': typeof PortalPropertyIndexRoute
+  '/portal/sanitation/': typeof PortalSanitationIndexRoute
+  '/portal/transport/': typeof PortalTransportIndexRoute
+  '/admin/admin-units/stations/$stationId': typeof AdminAdminUnitsStationsStationIdRoute
+  '/admin/admin-units/stations/create': typeof AdminAdminUnitsStationsCreateRoute
+  '/admin/licensing/applications/$applicationId': typeof AdminLicensingApplicationsApplicationIdRoute
+  '/admin/admin-units/stations/': typeof AdminAdminUnitsStationsIndexRoute
+  '/admin/licensing/applications/': typeof AdminLicensingApplicationsIndexRoute
+  '/admin/users/workflows/': typeof AdminUsersWorkflowsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/login': typeof LoginRoute
+  '/admin': typeof AdminIndexRoute
+  '/portal': typeof PortalIndexRoute
+  '/admin/admin-units/$unitId': typeof AdminAdminUnitsUnitIdRoute
+  '/admin/admin-units/create': typeof AdminAdminUnitsCreateRoute
+  '/admin/enforcement/$caseId': typeof AdminEnforcementCaseIdRoute
+  '/admin/enforcement/new-offense': typeof AdminEnforcementNewOffenseRoute
+  '/admin/integration/$integrationId': typeof AdminIntegrationIntegrationIdRoute
+  '/admin/licensing/$typeId': typeof AdminLicensingTypeIdRoute
+  '/admin/licensing/create': typeof AdminLicensingCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/admin/users/compliance-reminders': typeof AdminUsersComplianceRemindersRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+  '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
+  '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
+  '/portal/permits/apply': typeof PortalPermitsApplyRoute
+  '/portal/property/garbage': typeof PortalPropertyGarbageRoute
+  '/portal/property/ground-rent': typeof PortalPropertyGroundRentRoute
+  '/portal/property/occupation-permits': typeof PortalPropertyOccupationPermitsRoute
+  '/portal/property/register': typeof PortalPropertyRegisterRoute
+  '/portal/property/rent': typeof PortalPropertyRentRoute
+  '/portal/property/titles': typeof PortalPropertyTitlesRoute
+  '/portal/property/transfers': typeof PortalPropertyTransfersRoute
+  '/portal/transport/apply': typeof PortalTransportApplyRoute
+  '/admin/admin-units': typeof AdminAdminUnitsIndexRoute
+  '/admin/documents': typeof AdminDocumentsIndexRoute
+  '/admin/enforcement': typeof AdminEnforcementIndexRoute
+  '/admin/integration': typeof AdminIntegrationIndexRoute
+  '/admin/licensing': typeof AdminLicensingIndexRoute
+  '/admin/natural-resources': typeof AdminNaturalResourcesIndexRoute
+  '/admin/parking': typeof AdminParkingIndexRoute
+  '/admin/payments': typeof AdminPaymentsIndexRoute
+  '/admin/property': typeof AdminPropertyIndexRoute
+  '/admin/revenue': typeof AdminRevenueIndexRoute
+  '/admin/sanitation': typeof AdminSanitationIndexRoute
+  '/admin/transport': typeof AdminTransportIndexRoute
+  '/admin/users': typeof AdminUsersIndexRoute
+  '/portal/applications': typeof PortalApplicationsIndexRoute
+  '/portal/licenses': typeof PortalLicensesIndexRoute
+  '/portal/natural-resources': typeof PortalNaturalResourcesIndexRoute
+  '/portal/parking': typeof PortalParkingIndexRoute
+  '/portal/payments': typeof PortalPaymentsIndexRoute
+  '/portal/permits': typeof PortalPermitsIndexRoute
+  '/portal/profile': typeof PortalProfileIndexRoute
+  '/portal/property': typeof PortalPropertyIndexRoute
+  '/portal/sanitation': typeof PortalSanitationIndexRoute
+  '/portal/transport': typeof PortalTransportIndexRoute
+  '/admin/admin-units/stations/$stationId': typeof AdminAdminUnitsStationsStationIdRoute
+  '/admin/admin-units/stations/create': typeof AdminAdminUnitsStationsCreateRoute
+  '/admin/licensing/applications/$applicationId': typeof AdminLicensingApplicationsApplicationIdRoute
+  '/admin/admin-units/stations': typeof AdminAdminUnitsStationsIndexRoute
+  '/admin/licensing/applications': typeof AdminLicensingApplicationsIndexRoute
+  '/admin/users/workflows': typeof AdminUsersWorkflowsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRouteRouteWithChildren
+  '/portal': typeof PortalRouteRouteWithChildren
+  '/login': typeof LoginRoute
+  '/admin/admin-units': typeof AdminAdminUnitsRouteRouteWithChildren
+  '/admin/documents': typeof AdminDocumentsRouteRouteWithChildren
+  '/admin/enforcement': typeof AdminEnforcementRouteRouteWithChildren
+  '/admin/integration': typeof AdminIntegrationRouteRouteWithChildren
+  '/admin/licensing': typeof AdminLicensingRouteRouteWithChildren
+  '/admin/natural-resources': typeof AdminNaturalResourcesRouteRouteWithChildren
+  '/admin/parking': typeof AdminParkingRouteRouteWithChildren
+  '/admin/payments': typeof AdminPaymentsRouteRouteWithChildren
+  '/admin/property': typeof AdminPropertyRouteRouteWithChildren
+  '/admin/revenue': typeof AdminRevenueRouteRouteWithChildren
+  '/admin/sanitation': typeof AdminSanitationRouteRouteWithChildren
+  '/admin/transport': typeof AdminTransportRouteRouteWithChildren
+  '/admin/users': typeof AdminUsersRouteRouteWithChildren
+  '/portal/applications': typeof PortalApplicationsRouteRouteWithChildren
+  '/portal/licenses': typeof PortalLicensesRouteRouteWithChildren
+  '/portal/natural-resources': typeof PortalNaturalResourcesRouteRouteWithChildren
+  '/portal/parking': typeof PortalParkingRouteRouteWithChildren
+  '/portal/payments': typeof PortalPaymentsRouteRouteWithChildren
+  '/portal/permits': typeof PortalPermitsRouteRouteWithChildren
+  '/portal/profile': typeof PortalProfileRouteRouteWithChildren
+  '/portal/property': typeof PortalPropertyRouteRouteWithChildren
+  '/portal/sanitation': typeof PortalSanitationRouteRouteWithChildren
+  '/portal/transport': typeof PortalTransportRouteRouteWithChildren
+  '/admin/': typeof AdminIndexRoute
+  '/portal/': typeof PortalIndexRoute
+  '/admin/admin-units/$unitId': typeof AdminAdminUnitsUnitIdRoute
+  '/admin/admin-units/create': typeof AdminAdminUnitsCreateRoute
+  '/admin/enforcement/$caseId': typeof AdminEnforcementCaseIdRoute
+  '/admin/enforcement/new-offense': typeof AdminEnforcementNewOffenseRoute
+  '/admin/integration/$integrationId': typeof AdminIntegrationIntegrationIdRoute
+  '/admin/licensing/$typeId': typeof AdminLicensingTypeIdRoute
+  '/admin/licensing/create': typeof AdminLicensingCreateRoute
+  '/admin/users/$userId': typeof AdminUsersUserIdRoute
+  '/admin/users/compliance-reminders': typeof AdminUsersComplianceRemindersRoute
+  '/admin/users/create': typeof AdminUsersCreateRoute
+  '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
+  '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
+  '/portal/permits/apply': typeof PortalPermitsApplyRoute
+  '/portal/property/garbage': typeof PortalPropertyGarbageRoute
+  '/portal/property/ground-rent': typeof PortalPropertyGroundRentRoute
+  '/portal/property/occupation-permits': typeof PortalPropertyOccupationPermitsRoute
+  '/portal/property/register': typeof PortalPropertyRegisterRoute
+  '/portal/property/rent': typeof PortalPropertyRentRoute
+  '/portal/property/titles': typeof PortalPropertyTitlesRoute
+  '/portal/property/transfers': typeof PortalPropertyTransfersRoute
+  '/portal/transport/apply': typeof PortalTransportApplyRoute
+  '/admin/admin-units/': typeof AdminAdminUnitsIndexRoute
+  '/admin/documents/': typeof AdminDocumentsIndexRoute
+  '/admin/enforcement/': typeof AdminEnforcementIndexRoute
+  '/admin/integration/': typeof AdminIntegrationIndexRoute
+  '/admin/licensing/': typeof AdminLicensingIndexRoute
+  '/admin/natural-resources/': typeof AdminNaturalResourcesIndexRoute
+  '/admin/parking/': typeof AdminParkingIndexRoute
+  '/admin/payments/': typeof AdminPaymentsIndexRoute
+  '/admin/property/': typeof AdminPropertyIndexRoute
+  '/admin/revenue/': typeof AdminRevenueIndexRoute
+  '/admin/sanitation/': typeof AdminSanitationIndexRoute
+  '/admin/transport/': typeof AdminTransportIndexRoute
+  '/admin/users/': typeof AdminUsersIndexRoute
+  '/portal/applications/': typeof PortalApplicationsIndexRoute
+  '/portal/licenses/': typeof PortalLicensesIndexRoute
+  '/portal/natural-resources/': typeof PortalNaturalResourcesIndexRoute
+  '/portal/parking/': typeof PortalParkingIndexRoute
+  '/portal/payments/': typeof PortalPaymentsIndexRoute
+  '/portal/permits/': typeof PortalPermitsIndexRoute
+  '/portal/profile/': typeof PortalProfileIndexRoute
+  '/portal/property/': typeof PortalPropertyIndexRoute
+  '/portal/sanitation/': typeof PortalSanitationIndexRoute
+  '/portal/transport/': typeof PortalTransportIndexRoute
+  '/admin/admin-units/stations/$stationId': typeof AdminAdminUnitsStationsStationIdRoute
+  '/admin/admin-units/stations/create': typeof AdminAdminUnitsStationsCreateRoute
+  '/admin/licensing/applications/$applicationId': typeof AdminLicensingApplicationsApplicationIdRoute
+  '/admin/admin-units/stations/': typeof AdminAdminUnitsStationsIndexRoute
+  '/admin/licensing/applications/': typeof AdminLicensingApplicationsIndexRoute
+  '/admin/users/workflows/': typeof AdminUsersWorkflowsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/portal'
+    | '/login'
+    | '/admin/admin-units'
+    | '/admin/documents'
+    | '/admin/enforcement'
+    | '/admin/integration'
+    | '/admin/licensing'
+    | '/admin/natural-resources'
+    | '/admin/parking'
+    | '/admin/payments'
+    | '/admin/property'
+    | '/admin/revenue'
+    | '/admin/sanitation'
+    | '/admin/transport'
+    | '/admin/users'
+    | '/portal/applications'
+    | '/portal/licenses'
+    | '/portal/natural-resources'
+    | '/portal/parking'
+    | '/portal/payments'
+    | '/portal/permits'
+    | '/portal/profile'
+    | '/portal/property'
+    | '/portal/sanitation'
+    | '/portal/transport'
+    | '/admin/'
+    | '/portal/'
+    | '/admin/admin-units/$unitId'
+    | '/admin/admin-units/create'
+    | '/admin/enforcement/$caseId'
+    | '/admin/enforcement/new-offense'
+    | '/admin/integration/$integrationId'
+    | '/admin/licensing/$typeId'
+    | '/admin/licensing/create'
+    | '/admin/users/$userId'
+    | '/admin/users/compliance-reminders'
+    | '/admin/users/create'
+    | '/portal/licenses/$licenseId'
+    | '/portal/licenses/apply'
+    | '/portal/permits/$permitId'
+    | '/portal/permits/apply'
+    | '/portal/property/garbage'
+    | '/portal/property/ground-rent'
+    | '/portal/property/occupation-permits'
+    | '/portal/property/register'
+    | '/portal/property/rent'
+    | '/portal/property/titles'
+    | '/portal/property/transfers'
+    | '/portal/transport/apply'
+    | '/admin/admin-units/'
+    | '/admin/documents/'
+    | '/admin/enforcement/'
+    | '/admin/integration/'
+    | '/admin/licensing/'
+    | '/admin/natural-resources/'
+    | '/admin/parking/'
+    | '/admin/payments/'
+    | '/admin/property/'
+    | '/admin/revenue/'
+    | '/admin/sanitation/'
+    | '/admin/transport/'
+    | '/admin/users/'
+    | '/portal/applications/'
+    | '/portal/licenses/'
+    | '/portal/natural-resources/'
+    | '/portal/parking/'
+    | '/portal/payments/'
+    | '/portal/permits/'
+    | '/portal/profile/'
+    | '/portal/property/'
+    | '/portal/sanitation/'
+    | '/portal/transport/'
+    | '/admin/admin-units/stations/$stationId'
+    | '/admin/admin-units/stations/create'
+    | '/admin/licensing/applications/$applicationId'
+    | '/admin/admin-units/stations/'
+    | '/admin/licensing/applications/'
+    | '/admin/users/workflows/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/login'
+    | '/admin'
+    | '/portal'
+    | '/admin/admin-units/$unitId'
+    | '/admin/admin-units/create'
+    | '/admin/enforcement/$caseId'
+    | '/admin/enforcement/new-offense'
+    | '/admin/integration/$integrationId'
+    | '/admin/licensing/$typeId'
+    | '/admin/licensing/create'
+    | '/admin/users/$userId'
+    | '/admin/users/compliance-reminders'
+    | '/admin/users/create'
+    | '/portal/licenses/$licenseId'
+    | '/portal/licenses/apply'
+    | '/portal/permits/$permitId'
+    | '/portal/permits/apply'
+    | '/portal/property/garbage'
+    | '/portal/property/ground-rent'
+    | '/portal/property/occupation-permits'
+    | '/portal/property/register'
+    | '/portal/property/rent'
+    | '/portal/property/titles'
+    | '/portal/property/transfers'
+    | '/portal/transport/apply'
+    | '/admin/admin-units'
+    | '/admin/documents'
+    | '/admin/enforcement'
+    | '/admin/integration'
+    | '/admin/licensing'
+    | '/admin/natural-resources'
+    | '/admin/parking'
+    | '/admin/payments'
+    | '/admin/property'
+    | '/admin/revenue'
+    | '/admin/sanitation'
+    | '/admin/transport'
+    | '/admin/users'
+    | '/portal/applications'
+    | '/portal/licenses'
+    | '/portal/natural-resources'
+    | '/portal/parking'
+    | '/portal/payments'
+    | '/portal/permits'
+    | '/portal/profile'
+    | '/portal/property'
+    | '/portal/sanitation'
+    | '/portal/transport'
+    | '/admin/admin-units/stations/$stationId'
+    | '/admin/admin-units/stations/create'
+    | '/admin/licensing/applications/$applicationId'
+    | '/admin/admin-units/stations'
+    | '/admin/licensing/applications'
+    | '/admin/users/workflows'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/portal'
+    | '/login'
+    | '/admin/admin-units'
+    | '/admin/documents'
+    | '/admin/enforcement'
+    | '/admin/integration'
+    | '/admin/licensing'
+    | '/admin/natural-resources'
+    | '/admin/parking'
+    | '/admin/payments'
+    | '/admin/property'
+    | '/admin/revenue'
+    | '/admin/sanitation'
+    | '/admin/transport'
+    | '/admin/users'
+    | '/portal/applications'
+    | '/portal/licenses'
+    | '/portal/natural-resources'
+    | '/portal/parking'
+    | '/portal/payments'
+    | '/portal/permits'
+    | '/portal/profile'
+    | '/portal/property'
+    | '/portal/sanitation'
+    | '/portal/transport'
+    | '/admin/'
+    | '/portal/'
+    | '/admin/admin-units/$unitId'
+    | '/admin/admin-units/create'
+    | '/admin/enforcement/$caseId'
+    | '/admin/enforcement/new-offense'
+    | '/admin/integration/$integrationId'
+    | '/admin/licensing/$typeId'
+    | '/admin/licensing/create'
+    | '/admin/users/$userId'
+    | '/admin/users/compliance-reminders'
+    | '/admin/users/create'
+    | '/portal/licenses/$licenseId'
+    | '/portal/licenses/apply'
+    | '/portal/permits/$permitId'
+    | '/portal/permits/apply'
+    | '/portal/property/garbage'
+    | '/portal/property/ground-rent'
+    | '/portal/property/occupation-permits'
+    | '/portal/property/register'
+    | '/portal/property/rent'
+    | '/portal/property/titles'
+    | '/portal/property/transfers'
+    | '/portal/transport/apply'
+    | '/admin/admin-units/'
+    | '/admin/documents/'
+    | '/admin/enforcement/'
+    | '/admin/integration/'
+    | '/admin/licensing/'
+    | '/admin/natural-resources/'
+    | '/admin/parking/'
+    | '/admin/payments/'
+    | '/admin/property/'
+    | '/admin/revenue/'
+    | '/admin/sanitation/'
+    | '/admin/transport/'
+    | '/admin/users/'
+    | '/portal/applications/'
+    | '/portal/licenses/'
+    | '/portal/natural-resources/'
+    | '/portal/parking/'
+    | '/portal/payments/'
+    | '/portal/permits/'
+    | '/portal/profile/'
+    | '/portal/property/'
+    | '/portal/sanitation/'
+    | '/portal/transport/'
+    | '/admin/admin-units/stations/$stationId'
+    | '/admin/admin-units/stations/create'
+    | '/admin/licensing/applications/$applicationId'
+    | '/admin/admin-units/stations/'
+    | '/admin/licensing/applications/'
+    | '/admin/users/workflows/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRouteRoute: typeof AdminRouteRouteWithChildren
+  PortalRouteRoute: typeof PortalRouteRouteWithChildren
+  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/portal': {
+      id: '/portal'
+      path: '/portal'
+      fullPath: '/portal'
+      preLoaderRoute: typeof PortalRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -48,11 +989,943 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/portal/': {
+      id: '/portal/'
+      path: '/'
+      fullPath: '/portal/'
+      preLoaderRoute: typeof PortalIndexRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/portal/transport': {
+      id: '/portal/transport'
+      path: '/transport'
+      fullPath: '/portal/transport'
+      preLoaderRoute: typeof PortalTransportRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/sanitation': {
+      id: '/portal/sanitation'
+      path: '/sanitation'
+      fullPath: '/portal/sanitation'
+      preLoaderRoute: typeof PortalSanitationRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/property': {
+      id: '/portal/property'
+      path: '/property'
+      fullPath: '/portal/property'
+      preLoaderRoute: typeof PortalPropertyRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/profile': {
+      id: '/portal/profile'
+      path: '/profile'
+      fullPath: '/portal/profile'
+      preLoaderRoute: typeof PortalProfileRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/permits': {
+      id: '/portal/permits'
+      path: '/permits'
+      fullPath: '/portal/permits'
+      preLoaderRoute: typeof PortalPermitsRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/payments': {
+      id: '/portal/payments'
+      path: '/payments'
+      fullPath: '/portal/payments'
+      preLoaderRoute: typeof PortalPaymentsRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/parking': {
+      id: '/portal/parking'
+      path: '/parking'
+      fullPath: '/portal/parking'
+      preLoaderRoute: typeof PortalParkingRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/natural-resources': {
+      id: '/portal/natural-resources'
+      path: '/natural-resources'
+      fullPath: '/portal/natural-resources'
+      preLoaderRoute: typeof PortalNaturalResourcesRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/licenses': {
+      id: '/portal/licenses'
+      path: '/licenses'
+      fullPath: '/portal/licenses'
+      preLoaderRoute: typeof PortalLicensesRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/portal/applications': {
+      id: '/portal/applications'
+      path: '/applications'
+      fullPath: '/portal/applications'
+      preLoaderRoute: typeof PortalApplicationsRouteRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
+    '/admin/users': {
+      id: '/admin/users'
+      path: '/users'
+      fullPath: '/admin/users'
+      preLoaderRoute: typeof AdminUsersRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/transport': {
+      id: '/admin/transport'
+      path: '/transport'
+      fullPath: '/admin/transport'
+      preLoaderRoute: typeof AdminTransportRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/sanitation': {
+      id: '/admin/sanitation'
+      path: '/sanitation'
+      fullPath: '/admin/sanitation'
+      preLoaderRoute: typeof AdminSanitationRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/revenue': {
+      id: '/admin/revenue'
+      path: '/revenue'
+      fullPath: '/admin/revenue'
+      preLoaderRoute: typeof AdminRevenueRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/property': {
+      id: '/admin/property'
+      path: '/property'
+      fullPath: '/admin/property'
+      preLoaderRoute: typeof AdminPropertyRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/payments': {
+      id: '/admin/payments'
+      path: '/payments'
+      fullPath: '/admin/payments'
+      preLoaderRoute: typeof AdminPaymentsRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/parking': {
+      id: '/admin/parking'
+      path: '/parking'
+      fullPath: '/admin/parking'
+      preLoaderRoute: typeof AdminParkingRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/natural-resources': {
+      id: '/admin/natural-resources'
+      path: '/natural-resources'
+      fullPath: '/admin/natural-resources'
+      preLoaderRoute: typeof AdminNaturalResourcesRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/licensing': {
+      id: '/admin/licensing'
+      path: '/licensing'
+      fullPath: '/admin/licensing'
+      preLoaderRoute: typeof AdminLicensingRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/integration': {
+      id: '/admin/integration'
+      path: '/integration'
+      fullPath: '/admin/integration'
+      preLoaderRoute: typeof AdminIntegrationRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/enforcement': {
+      id: '/admin/enforcement'
+      path: '/enforcement'
+      fullPath: '/admin/enforcement'
+      preLoaderRoute: typeof AdminEnforcementRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/documents': {
+      id: '/admin/documents'
+      path: '/documents'
+      fullPath: '/admin/documents'
+      preLoaderRoute: typeof AdminDocumentsRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/admin/admin-units': {
+      id: '/admin/admin-units'
+      path: '/admin-units'
+      fullPath: '/admin/admin-units'
+      preLoaderRoute: typeof AdminAdminUnitsRouteRouteImport
+      parentRoute: typeof AdminRouteRoute
+    }
+    '/portal/transport/': {
+      id: '/portal/transport/'
+      path: '/'
+      fullPath: '/portal/transport/'
+      preLoaderRoute: typeof PortalTransportIndexRouteImport
+      parentRoute: typeof PortalTransportRouteRoute
+    }
+    '/portal/sanitation/': {
+      id: '/portal/sanitation/'
+      path: '/'
+      fullPath: '/portal/sanitation/'
+      preLoaderRoute: typeof PortalSanitationIndexRouteImport
+      parentRoute: typeof PortalSanitationRouteRoute
+    }
+    '/portal/property/': {
+      id: '/portal/property/'
+      path: '/'
+      fullPath: '/portal/property/'
+      preLoaderRoute: typeof PortalPropertyIndexRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/profile/': {
+      id: '/portal/profile/'
+      path: '/'
+      fullPath: '/portal/profile/'
+      preLoaderRoute: typeof PortalProfileIndexRouteImport
+      parentRoute: typeof PortalProfileRouteRoute
+    }
+    '/portal/permits/': {
+      id: '/portal/permits/'
+      path: '/'
+      fullPath: '/portal/permits/'
+      preLoaderRoute: typeof PortalPermitsIndexRouteImport
+      parentRoute: typeof PortalPermitsRouteRoute
+    }
+    '/portal/payments/': {
+      id: '/portal/payments/'
+      path: '/'
+      fullPath: '/portal/payments/'
+      preLoaderRoute: typeof PortalPaymentsIndexRouteImport
+      parentRoute: typeof PortalPaymentsRouteRoute
+    }
+    '/portal/parking/': {
+      id: '/portal/parking/'
+      path: '/'
+      fullPath: '/portal/parking/'
+      preLoaderRoute: typeof PortalParkingIndexRouteImport
+      parentRoute: typeof PortalParkingRouteRoute
+    }
+    '/portal/natural-resources/': {
+      id: '/portal/natural-resources/'
+      path: '/'
+      fullPath: '/portal/natural-resources/'
+      preLoaderRoute: typeof PortalNaturalResourcesIndexRouteImport
+      parentRoute: typeof PortalNaturalResourcesRouteRoute
+    }
+    '/portal/licenses/': {
+      id: '/portal/licenses/'
+      path: '/'
+      fullPath: '/portal/licenses/'
+      preLoaderRoute: typeof PortalLicensesIndexRouteImport
+      parentRoute: typeof PortalLicensesRouteRoute
+    }
+    '/portal/applications/': {
+      id: '/portal/applications/'
+      path: '/'
+      fullPath: '/portal/applications/'
+      preLoaderRoute: typeof PortalApplicationsIndexRouteImport
+      parentRoute: typeof PortalApplicationsRouteRoute
+    }
+    '/admin/users/': {
+      id: '/admin/users/'
+      path: '/'
+      fullPath: '/admin/users/'
+      preLoaderRoute: typeof AdminUsersIndexRouteImport
+      parentRoute: typeof AdminUsersRouteRoute
+    }
+    '/admin/transport/': {
+      id: '/admin/transport/'
+      path: '/'
+      fullPath: '/admin/transport/'
+      preLoaderRoute: typeof AdminTransportIndexRouteImport
+      parentRoute: typeof AdminTransportRouteRoute
+    }
+    '/admin/sanitation/': {
+      id: '/admin/sanitation/'
+      path: '/'
+      fullPath: '/admin/sanitation/'
+      preLoaderRoute: typeof AdminSanitationIndexRouteImport
+      parentRoute: typeof AdminSanitationRouteRoute
+    }
+    '/admin/revenue/': {
+      id: '/admin/revenue/'
+      path: '/'
+      fullPath: '/admin/revenue/'
+      preLoaderRoute: typeof AdminRevenueIndexRouteImport
+      parentRoute: typeof AdminRevenueRouteRoute
+    }
+    '/admin/property/': {
+      id: '/admin/property/'
+      path: '/'
+      fullPath: '/admin/property/'
+      preLoaderRoute: typeof AdminPropertyIndexRouteImport
+      parentRoute: typeof AdminPropertyRouteRoute
+    }
+    '/admin/payments/': {
+      id: '/admin/payments/'
+      path: '/'
+      fullPath: '/admin/payments/'
+      preLoaderRoute: typeof AdminPaymentsIndexRouteImport
+      parentRoute: typeof AdminPaymentsRouteRoute
+    }
+    '/admin/parking/': {
+      id: '/admin/parking/'
+      path: '/'
+      fullPath: '/admin/parking/'
+      preLoaderRoute: typeof AdminParkingIndexRouteImport
+      parentRoute: typeof AdminParkingRouteRoute
+    }
+    '/admin/natural-resources/': {
+      id: '/admin/natural-resources/'
+      path: '/'
+      fullPath: '/admin/natural-resources/'
+      preLoaderRoute: typeof AdminNaturalResourcesIndexRouteImport
+      parentRoute: typeof AdminNaturalResourcesRouteRoute
+    }
+    '/admin/licensing/': {
+      id: '/admin/licensing/'
+      path: '/'
+      fullPath: '/admin/licensing/'
+      preLoaderRoute: typeof AdminLicensingIndexRouteImport
+      parentRoute: typeof AdminLicensingRouteRoute
+    }
+    '/admin/integration/': {
+      id: '/admin/integration/'
+      path: '/'
+      fullPath: '/admin/integration/'
+      preLoaderRoute: typeof AdminIntegrationIndexRouteImport
+      parentRoute: typeof AdminIntegrationRouteRoute
+    }
+    '/admin/enforcement/': {
+      id: '/admin/enforcement/'
+      path: '/'
+      fullPath: '/admin/enforcement/'
+      preLoaderRoute: typeof AdminEnforcementIndexRouteImport
+      parentRoute: typeof AdminEnforcementRouteRoute
+    }
+    '/admin/documents/': {
+      id: '/admin/documents/'
+      path: '/'
+      fullPath: '/admin/documents/'
+      preLoaderRoute: typeof AdminDocumentsIndexRouteImport
+      parentRoute: typeof AdminDocumentsRouteRoute
+    }
+    '/admin/admin-units/': {
+      id: '/admin/admin-units/'
+      path: '/'
+      fullPath: '/admin/admin-units/'
+      preLoaderRoute: typeof AdminAdminUnitsIndexRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
+    '/portal/transport/apply': {
+      id: '/portal/transport/apply'
+      path: '/apply'
+      fullPath: '/portal/transport/apply'
+      preLoaderRoute: typeof PortalTransportApplyRouteImport
+      parentRoute: typeof PortalTransportRouteRoute
+    }
+    '/portal/property/transfers': {
+      id: '/portal/property/transfers'
+      path: '/transfers'
+      fullPath: '/portal/property/transfers'
+      preLoaderRoute: typeof PortalPropertyTransfersRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/titles': {
+      id: '/portal/property/titles'
+      path: '/titles'
+      fullPath: '/portal/property/titles'
+      preLoaderRoute: typeof PortalPropertyTitlesRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/rent': {
+      id: '/portal/property/rent'
+      path: '/rent'
+      fullPath: '/portal/property/rent'
+      preLoaderRoute: typeof PortalPropertyRentRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/register': {
+      id: '/portal/property/register'
+      path: '/register'
+      fullPath: '/portal/property/register'
+      preLoaderRoute: typeof PortalPropertyRegisterRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/occupation-permits': {
+      id: '/portal/property/occupation-permits'
+      path: '/occupation-permits'
+      fullPath: '/portal/property/occupation-permits'
+      preLoaderRoute: typeof PortalPropertyOccupationPermitsRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/ground-rent': {
+      id: '/portal/property/ground-rent'
+      path: '/ground-rent'
+      fullPath: '/portal/property/ground-rent'
+      preLoaderRoute: typeof PortalPropertyGroundRentRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/property/garbage': {
+      id: '/portal/property/garbage'
+      path: '/garbage'
+      fullPath: '/portal/property/garbage'
+      preLoaderRoute: typeof PortalPropertyGarbageRouteImport
+      parentRoute: typeof PortalPropertyRouteRoute
+    }
+    '/portal/permits/apply': {
+      id: '/portal/permits/apply'
+      path: '/apply'
+      fullPath: '/portal/permits/apply'
+      preLoaderRoute: typeof PortalPermitsApplyRouteImport
+      parentRoute: typeof PortalPermitsRouteRoute
+    }
+    '/portal/permits/$permitId': {
+      id: '/portal/permits/$permitId'
+      path: '/$permitId'
+      fullPath: '/portal/permits/$permitId'
+      preLoaderRoute: typeof PortalPermitsPermitIdRouteImport
+      parentRoute: typeof PortalPermitsRouteRoute
+    }
+    '/portal/licenses/apply': {
+      id: '/portal/licenses/apply'
+      path: '/apply'
+      fullPath: '/portal/licenses/apply'
+      preLoaderRoute: typeof PortalLicensesApplyRouteImport
+      parentRoute: typeof PortalLicensesRouteRoute
+    }
+    '/portal/licenses/$licenseId': {
+      id: '/portal/licenses/$licenseId'
+      path: '/$licenseId'
+      fullPath: '/portal/licenses/$licenseId'
+      preLoaderRoute: typeof PortalLicensesLicenseIdRouteImport
+      parentRoute: typeof PortalLicensesRouteRoute
+    }
+    '/admin/users/create': {
+      id: '/admin/users/create'
+      path: '/create'
+      fullPath: '/admin/users/create'
+      preLoaderRoute: typeof AdminUsersCreateRouteImport
+      parentRoute: typeof AdminUsersRouteRoute
+    }
+    '/admin/users/compliance-reminders': {
+      id: '/admin/users/compliance-reminders'
+      path: '/compliance-reminders'
+      fullPath: '/admin/users/compliance-reminders'
+      preLoaderRoute: typeof AdminUsersComplianceRemindersRouteImport
+      parentRoute: typeof AdminUsersRouteRoute
+    }
+    '/admin/users/$userId': {
+      id: '/admin/users/$userId'
+      path: '/$userId'
+      fullPath: '/admin/users/$userId'
+      preLoaderRoute: typeof AdminUsersUserIdRouteImport
+      parentRoute: typeof AdminUsersRouteRoute
+    }
+    '/admin/licensing/create': {
+      id: '/admin/licensing/create'
+      path: '/create'
+      fullPath: '/admin/licensing/create'
+      preLoaderRoute: typeof AdminLicensingCreateRouteImport
+      parentRoute: typeof AdminLicensingRouteRoute
+    }
+    '/admin/licensing/$typeId': {
+      id: '/admin/licensing/$typeId'
+      path: '/$typeId'
+      fullPath: '/admin/licensing/$typeId'
+      preLoaderRoute: typeof AdminLicensingTypeIdRouteImport
+      parentRoute: typeof AdminLicensingRouteRoute
+    }
+    '/admin/integration/$integrationId': {
+      id: '/admin/integration/$integrationId'
+      path: '/$integrationId'
+      fullPath: '/admin/integration/$integrationId'
+      preLoaderRoute: typeof AdminIntegrationIntegrationIdRouteImport
+      parentRoute: typeof AdminIntegrationRouteRoute
+    }
+    '/admin/enforcement/new-offense': {
+      id: '/admin/enforcement/new-offense'
+      path: '/new-offense'
+      fullPath: '/admin/enforcement/new-offense'
+      preLoaderRoute: typeof AdminEnforcementNewOffenseRouteImport
+      parentRoute: typeof AdminEnforcementRouteRoute
+    }
+    '/admin/enforcement/$caseId': {
+      id: '/admin/enforcement/$caseId'
+      path: '/$caseId'
+      fullPath: '/admin/enforcement/$caseId'
+      preLoaderRoute: typeof AdminEnforcementCaseIdRouteImport
+      parentRoute: typeof AdminEnforcementRouteRoute
+    }
+    '/admin/admin-units/create': {
+      id: '/admin/admin-units/create'
+      path: '/create'
+      fullPath: '/admin/admin-units/create'
+      preLoaderRoute: typeof AdminAdminUnitsCreateRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
+    '/admin/admin-units/$unitId': {
+      id: '/admin/admin-units/$unitId'
+      path: '/$unitId'
+      fullPath: '/admin/admin-units/$unitId'
+      preLoaderRoute: typeof AdminAdminUnitsUnitIdRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
+    '/admin/users/workflows/': {
+      id: '/admin/users/workflows/'
+      path: '/workflows'
+      fullPath: '/admin/users/workflows/'
+      preLoaderRoute: typeof AdminUsersWorkflowsIndexRouteImport
+      parentRoute: typeof AdminUsersRouteRoute
+    }
+    '/admin/licensing/applications/': {
+      id: '/admin/licensing/applications/'
+      path: '/applications'
+      fullPath: '/admin/licensing/applications/'
+      preLoaderRoute: typeof AdminLicensingApplicationsIndexRouteImport
+      parentRoute: typeof AdminLicensingRouteRoute
+    }
+    '/admin/admin-units/stations/': {
+      id: '/admin/admin-units/stations/'
+      path: '/stations'
+      fullPath: '/admin/admin-units/stations/'
+      preLoaderRoute: typeof AdminAdminUnitsStationsIndexRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
+    '/admin/licensing/applications/$applicationId': {
+      id: '/admin/licensing/applications/$applicationId'
+      path: '/applications/$applicationId'
+      fullPath: '/admin/licensing/applications/$applicationId'
+      preLoaderRoute: typeof AdminLicensingApplicationsApplicationIdRouteImport
+      parentRoute: typeof AdminLicensingRouteRoute
+    }
+    '/admin/admin-units/stations/create': {
+      id: '/admin/admin-units/stations/create'
+      path: '/stations/create'
+      fullPath: '/admin/admin-units/stations/create'
+      preLoaderRoute: typeof AdminAdminUnitsStationsCreateRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
+    '/admin/admin-units/stations/$stationId': {
+      id: '/admin/admin-units/stations/$stationId'
+      path: '/stations/$stationId'
+      fullPath: '/admin/admin-units/stations/$stationId'
+      preLoaderRoute: typeof AdminAdminUnitsStationsStationIdRouteImport
+      parentRoute: typeof AdminAdminUnitsRouteRoute
+    }
   }
 }
 
+interface AdminAdminUnitsRouteRouteChildren {
+  AdminAdminUnitsUnitIdRoute: typeof AdminAdminUnitsUnitIdRoute
+  AdminAdminUnitsCreateRoute: typeof AdminAdminUnitsCreateRoute
+  AdminAdminUnitsIndexRoute: typeof AdminAdminUnitsIndexRoute
+  AdminAdminUnitsStationsStationIdRoute: typeof AdminAdminUnitsStationsStationIdRoute
+  AdminAdminUnitsStationsCreateRoute: typeof AdminAdminUnitsStationsCreateRoute
+  AdminAdminUnitsStationsIndexRoute: typeof AdminAdminUnitsStationsIndexRoute
+}
+
+const AdminAdminUnitsRouteRouteChildren: AdminAdminUnitsRouteRouteChildren = {
+  AdminAdminUnitsUnitIdRoute: AdminAdminUnitsUnitIdRoute,
+  AdminAdminUnitsCreateRoute: AdminAdminUnitsCreateRoute,
+  AdminAdminUnitsIndexRoute: AdminAdminUnitsIndexRoute,
+  AdminAdminUnitsStationsStationIdRoute: AdminAdminUnitsStationsStationIdRoute,
+  AdminAdminUnitsStationsCreateRoute: AdminAdminUnitsStationsCreateRoute,
+  AdminAdminUnitsStationsIndexRoute: AdminAdminUnitsStationsIndexRoute,
+}
+
+const AdminAdminUnitsRouteRouteWithChildren =
+  AdminAdminUnitsRouteRoute._addFileChildren(AdminAdminUnitsRouteRouteChildren)
+
+interface AdminDocumentsRouteRouteChildren {
+  AdminDocumentsIndexRoute: typeof AdminDocumentsIndexRoute
+}
+
+const AdminDocumentsRouteRouteChildren: AdminDocumentsRouteRouteChildren = {
+  AdminDocumentsIndexRoute: AdminDocumentsIndexRoute,
+}
+
+const AdminDocumentsRouteRouteWithChildren =
+  AdminDocumentsRouteRoute._addFileChildren(AdminDocumentsRouteRouteChildren)
+
+interface AdminEnforcementRouteRouteChildren {
+  AdminEnforcementCaseIdRoute: typeof AdminEnforcementCaseIdRoute
+  AdminEnforcementNewOffenseRoute: typeof AdminEnforcementNewOffenseRoute
+  AdminEnforcementIndexRoute: typeof AdminEnforcementIndexRoute
+}
+
+const AdminEnforcementRouteRouteChildren: AdminEnforcementRouteRouteChildren = {
+  AdminEnforcementCaseIdRoute: AdminEnforcementCaseIdRoute,
+  AdminEnforcementNewOffenseRoute: AdminEnforcementNewOffenseRoute,
+  AdminEnforcementIndexRoute: AdminEnforcementIndexRoute,
+}
+
+const AdminEnforcementRouteRouteWithChildren =
+  AdminEnforcementRouteRoute._addFileChildren(
+    AdminEnforcementRouteRouteChildren,
+  )
+
+interface AdminIntegrationRouteRouteChildren {
+  AdminIntegrationIntegrationIdRoute: typeof AdminIntegrationIntegrationIdRoute
+  AdminIntegrationIndexRoute: typeof AdminIntegrationIndexRoute
+}
+
+const AdminIntegrationRouteRouteChildren: AdminIntegrationRouteRouteChildren = {
+  AdminIntegrationIntegrationIdRoute: AdminIntegrationIntegrationIdRoute,
+  AdminIntegrationIndexRoute: AdminIntegrationIndexRoute,
+}
+
+const AdminIntegrationRouteRouteWithChildren =
+  AdminIntegrationRouteRoute._addFileChildren(
+    AdminIntegrationRouteRouteChildren,
+  )
+
+interface AdminLicensingRouteRouteChildren {
+  AdminLicensingTypeIdRoute: typeof AdminLicensingTypeIdRoute
+  AdminLicensingCreateRoute: typeof AdminLicensingCreateRoute
+  AdminLicensingIndexRoute: typeof AdminLicensingIndexRoute
+  AdminLicensingApplicationsApplicationIdRoute: typeof AdminLicensingApplicationsApplicationIdRoute
+  AdminLicensingApplicationsIndexRoute: typeof AdminLicensingApplicationsIndexRoute
+}
+
+const AdminLicensingRouteRouteChildren: AdminLicensingRouteRouteChildren = {
+  AdminLicensingTypeIdRoute: AdminLicensingTypeIdRoute,
+  AdminLicensingCreateRoute: AdminLicensingCreateRoute,
+  AdminLicensingIndexRoute: AdminLicensingIndexRoute,
+  AdminLicensingApplicationsApplicationIdRoute:
+    AdminLicensingApplicationsApplicationIdRoute,
+  AdminLicensingApplicationsIndexRoute: AdminLicensingApplicationsIndexRoute,
+}
+
+const AdminLicensingRouteRouteWithChildren =
+  AdminLicensingRouteRoute._addFileChildren(AdminLicensingRouteRouteChildren)
+
+interface AdminNaturalResourcesRouteRouteChildren {
+  AdminNaturalResourcesIndexRoute: typeof AdminNaturalResourcesIndexRoute
+}
+
+const AdminNaturalResourcesRouteRouteChildren: AdminNaturalResourcesRouteRouteChildren =
+  {
+    AdminNaturalResourcesIndexRoute: AdminNaturalResourcesIndexRoute,
+  }
+
+const AdminNaturalResourcesRouteRouteWithChildren =
+  AdminNaturalResourcesRouteRoute._addFileChildren(
+    AdminNaturalResourcesRouteRouteChildren,
+  )
+
+interface AdminParkingRouteRouteChildren {
+  AdminParkingIndexRoute: typeof AdminParkingIndexRoute
+}
+
+const AdminParkingRouteRouteChildren: AdminParkingRouteRouteChildren = {
+  AdminParkingIndexRoute: AdminParkingIndexRoute,
+}
+
+const AdminParkingRouteRouteWithChildren =
+  AdminParkingRouteRoute._addFileChildren(AdminParkingRouteRouteChildren)
+
+interface AdminPaymentsRouteRouteChildren {
+  AdminPaymentsIndexRoute: typeof AdminPaymentsIndexRoute
+}
+
+const AdminPaymentsRouteRouteChildren: AdminPaymentsRouteRouteChildren = {
+  AdminPaymentsIndexRoute: AdminPaymentsIndexRoute,
+}
+
+const AdminPaymentsRouteRouteWithChildren =
+  AdminPaymentsRouteRoute._addFileChildren(AdminPaymentsRouteRouteChildren)
+
+interface AdminPropertyRouteRouteChildren {
+  AdminPropertyIndexRoute: typeof AdminPropertyIndexRoute
+}
+
+const AdminPropertyRouteRouteChildren: AdminPropertyRouteRouteChildren = {
+  AdminPropertyIndexRoute: AdminPropertyIndexRoute,
+}
+
+const AdminPropertyRouteRouteWithChildren =
+  AdminPropertyRouteRoute._addFileChildren(AdminPropertyRouteRouteChildren)
+
+interface AdminRevenueRouteRouteChildren {
+  AdminRevenueIndexRoute: typeof AdminRevenueIndexRoute
+}
+
+const AdminRevenueRouteRouteChildren: AdminRevenueRouteRouteChildren = {
+  AdminRevenueIndexRoute: AdminRevenueIndexRoute,
+}
+
+const AdminRevenueRouteRouteWithChildren =
+  AdminRevenueRouteRoute._addFileChildren(AdminRevenueRouteRouteChildren)
+
+interface AdminSanitationRouteRouteChildren {
+  AdminSanitationIndexRoute: typeof AdminSanitationIndexRoute
+}
+
+const AdminSanitationRouteRouteChildren: AdminSanitationRouteRouteChildren = {
+  AdminSanitationIndexRoute: AdminSanitationIndexRoute,
+}
+
+const AdminSanitationRouteRouteWithChildren =
+  AdminSanitationRouteRoute._addFileChildren(AdminSanitationRouteRouteChildren)
+
+interface AdminTransportRouteRouteChildren {
+  AdminTransportIndexRoute: typeof AdminTransportIndexRoute
+}
+
+const AdminTransportRouteRouteChildren: AdminTransportRouteRouteChildren = {
+  AdminTransportIndexRoute: AdminTransportIndexRoute,
+}
+
+const AdminTransportRouteRouteWithChildren =
+  AdminTransportRouteRoute._addFileChildren(AdminTransportRouteRouteChildren)
+
+interface AdminUsersRouteRouteChildren {
+  AdminUsersUserIdRoute: typeof AdminUsersUserIdRoute
+  AdminUsersComplianceRemindersRoute: typeof AdminUsersComplianceRemindersRoute
+  AdminUsersCreateRoute: typeof AdminUsersCreateRoute
+  AdminUsersIndexRoute: typeof AdminUsersIndexRoute
+  AdminUsersWorkflowsIndexRoute: typeof AdminUsersWorkflowsIndexRoute
+}
+
+const AdminUsersRouteRouteChildren: AdminUsersRouteRouteChildren = {
+  AdminUsersUserIdRoute: AdminUsersUserIdRoute,
+  AdminUsersComplianceRemindersRoute: AdminUsersComplianceRemindersRoute,
+  AdminUsersCreateRoute: AdminUsersCreateRoute,
+  AdminUsersIndexRoute: AdminUsersIndexRoute,
+  AdminUsersWorkflowsIndexRoute: AdminUsersWorkflowsIndexRoute,
+}
+
+const AdminUsersRouteRouteWithChildren = AdminUsersRouteRoute._addFileChildren(
+  AdminUsersRouteRouteChildren,
+)
+
+interface AdminRouteRouteChildren {
+  AdminAdminUnitsRouteRoute: typeof AdminAdminUnitsRouteRouteWithChildren
+  AdminDocumentsRouteRoute: typeof AdminDocumentsRouteRouteWithChildren
+  AdminEnforcementRouteRoute: typeof AdminEnforcementRouteRouteWithChildren
+  AdminIntegrationRouteRoute: typeof AdminIntegrationRouteRouteWithChildren
+  AdminLicensingRouteRoute: typeof AdminLicensingRouteRouteWithChildren
+  AdminNaturalResourcesRouteRoute: typeof AdminNaturalResourcesRouteRouteWithChildren
+  AdminParkingRouteRoute: typeof AdminParkingRouteRouteWithChildren
+  AdminPaymentsRouteRoute: typeof AdminPaymentsRouteRouteWithChildren
+  AdminPropertyRouteRoute: typeof AdminPropertyRouteRouteWithChildren
+  AdminRevenueRouteRoute: typeof AdminRevenueRouteRouteWithChildren
+  AdminSanitationRouteRoute: typeof AdminSanitationRouteRouteWithChildren
+  AdminTransportRouteRoute: typeof AdminTransportRouteRouteWithChildren
+  AdminUsersRouteRoute: typeof AdminUsersRouteRouteWithChildren
+  AdminIndexRoute: typeof AdminIndexRoute
+}
+
+const AdminRouteRouteChildren: AdminRouteRouteChildren = {
+  AdminAdminUnitsRouteRoute: AdminAdminUnitsRouteRouteWithChildren,
+  AdminDocumentsRouteRoute: AdminDocumentsRouteRouteWithChildren,
+  AdminEnforcementRouteRoute: AdminEnforcementRouteRouteWithChildren,
+  AdminIntegrationRouteRoute: AdminIntegrationRouteRouteWithChildren,
+  AdminLicensingRouteRoute: AdminLicensingRouteRouteWithChildren,
+  AdminNaturalResourcesRouteRoute: AdminNaturalResourcesRouteRouteWithChildren,
+  AdminParkingRouteRoute: AdminParkingRouteRouteWithChildren,
+  AdminPaymentsRouteRoute: AdminPaymentsRouteRouteWithChildren,
+  AdminPropertyRouteRoute: AdminPropertyRouteRouteWithChildren,
+  AdminRevenueRouteRoute: AdminRevenueRouteRouteWithChildren,
+  AdminSanitationRouteRoute: AdminSanitationRouteRouteWithChildren,
+  AdminTransportRouteRoute: AdminTransportRouteRouteWithChildren,
+  AdminUsersRouteRoute: AdminUsersRouteRouteWithChildren,
+  AdminIndexRoute: AdminIndexRoute,
+}
+
+const AdminRouteRouteWithChildren = AdminRouteRoute._addFileChildren(
+  AdminRouteRouteChildren,
+)
+
+interface PortalApplicationsRouteRouteChildren {
+  PortalApplicationsIndexRoute: typeof PortalApplicationsIndexRoute
+}
+
+const PortalApplicationsRouteRouteChildren: PortalApplicationsRouteRouteChildren =
+  {
+    PortalApplicationsIndexRoute: PortalApplicationsIndexRoute,
+  }
+
+const PortalApplicationsRouteRouteWithChildren =
+  PortalApplicationsRouteRoute._addFileChildren(
+    PortalApplicationsRouteRouteChildren,
+  )
+
+interface PortalLicensesRouteRouteChildren {
+  PortalLicensesLicenseIdRoute: typeof PortalLicensesLicenseIdRoute
+  PortalLicensesApplyRoute: typeof PortalLicensesApplyRoute
+  PortalLicensesIndexRoute: typeof PortalLicensesIndexRoute
+}
+
+const PortalLicensesRouteRouteChildren: PortalLicensesRouteRouteChildren = {
+  PortalLicensesLicenseIdRoute: PortalLicensesLicenseIdRoute,
+  PortalLicensesApplyRoute: PortalLicensesApplyRoute,
+  PortalLicensesIndexRoute: PortalLicensesIndexRoute,
+}
+
+const PortalLicensesRouteRouteWithChildren =
+  PortalLicensesRouteRoute._addFileChildren(PortalLicensesRouteRouteChildren)
+
+interface PortalNaturalResourcesRouteRouteChildren {
+  PortalNaturalResourcesIndexRoute: typeof PortalNaturalResourcesIndexRoute
+}
+
+const PortalNaturalResourcesRouteRouteChildren: PortalNaturalResourcesRouteRouteChildren =
+  {
+    PortalNaturalResourcesIndexRoute: PortalNaturalResourcesIndexRoute,
+  }
+
+const PortalNaturalResourcesRouteRouteWithChildren =
+  PortalNaturalResourcesRouteRoute._addFileChildren(
+    PortalNaturalResourcesRouteRouteChildren,
+  )
+
+interface PortalParkingRouteRouteChildren {
+  PortalParkingIndexRoute: typeof PortalParkingIndexRoute
+}
+
+const PortalParkingRouteRouteChildren: PortalParkingRouteRouteChildren = {
+  PortalParkingIndexRoute: PortalParkingIndexRoute,
+}
+
+const PortalParkingRouteRouteWithChildren =
+  PortalParkingRouteRoute._addFileChildren(PortalParkingRouteRouteChildren)
+
+interface PortalPaymentsRouteRouteChildren {
+  PortalPaymentsIndexRoute: typeof PortalPaymentsIndexRoute
+}
+
+const PortalPaymentsRouteRouteChildren: PortalPaymentsRouteRouteChildren = {
+  PortalPaymentsIndexRoute: PortalPaymentsIndexRoute,
+}
+
+const PortalPaymentsRouteRouteWithChildren =
+  PortalPaymentsRouteRoute._addFileChildren(PortalPaymentsRouteRouteChildren)
+
+interface PortalPermitsRouteRouteChildren {
+  PortalPermitsPermitIdRoute: typeof PortalPermitsPermitIdRoute
+  PortalPermitsApplyRoute: typeof PortalPermitsApplyRoute
+  PortalPermitsIndexRoute: typeof PortalPermitsIndexRoute
+}
+
+const PortalPermitsRouteRouteChildren: PortalPermitsRouteRouteChildren = {
+  PortalPermitsPermitIdRoute: PortalPermitsPermitIdRoute,
+  PortalPermitsApplyRoute: PortalPermitsApplyRoute,
+  PortalPermitsIndexRoute: PortalPermitsIndexRoute,
+}
+
+const PortalPermitsRouteRouteWithChildren =
+  PortalPermitsRouteRoute._addFileChildren(PortalPermitsRouteRouteChildren)
+
+interface PortalProfileRouteRouteChildren {
+  PortalProfileIndexRoute: typeof PortalProfileIndexRoute
+}
+
+const PortalProfileRouteRouteChildren: PortalProfileRouteRouteChildren = {
+  PortalProfileIndexRoute: PortalProfileIndexRoute,
+}
+
+const PortalProfileRouteRouteWithChildren =
+  PortalProfileRouteRoute._addFileChildren(PortalProfileRouteRouteChildren)
+
+interface PortalPropertyRouteRouteChildren {
+  PortalPropertyGarbageRoute: typeof PortalPropertyGarbageRoute
+  PortalPropertyGroundRentRoute: typeof PortalPropertyGroundRentRoute
+  PortalPropertyOccupationPermitsRoute: typeof PortalPropertyOccupationPermitsRoute
+  PortalPropertyRegisterRoute: typeof PortalPropertyRegisterRoute
+  PortalPropertyRentRoute: typeof PortalPropertyRentRoute
+  PortalPropertyTitlesRoute: typeof PortalPropertyTitlesRoute
+  PortalPropertyTransfersRoute: typeof PortalPropertyTransfersRoute
+  PortalPropertyIndexRoute: typeof PortalPropertyIndexRoute
+}
+
+const PortalPropertyRouteRouteChildren: PortalPropertyRouteRouteChildren = {
+  PortalPropertyGarbageRoute: PortalPropertyGarbageRoute,
+  PortalPropertyGroundRentRoute: PortalPropertyGroundRentRoute,
+  PortalPropertyOccupationPermitsRoute: PortalPropertyOccupationPermitsRoute,
+  PortalPropertyRegisterRoute: PortalPropertyRegisterRoute,
+  PortalPropertyRentRoute: PortalPropertyRentRoute,
+  PortalPropertyTitlesRoute: PortalPropertyTitlesRoute,
+  PortalPropertyTransfersRoute: PortalPropertyTransfersRoute,
+  PortalPropertyIndexRoute: PortalPropertyIndexRoute,
+}
+
+const PortalPropertyRouteRouteWithChildren =
+  PortalPropertyRouteRoute._addFileChildren(PortalPropertyRouteRouteChildren)
+
+interface PortalSanitationRouteRouteChildren {
+  PortalSanitationIndexRoute: typeof PortalSanitationIndexRoute
+}
+
+const PortalSanitationRouteRouteChildren: PortalSanitationRouteRouteChildren = {
+  PortalSanitationIndexRoute: PortalSanitationIndexRoute,
+}
+
+const PortalSanitationRouteRouteWithChildren =
+  PortalSanitationRouteRoute._addFileChildren(
+    PortalSanitationRouteRouteChildren,
+  )
+
+interface PortalTransportRouteRouteChildren {
+  PortalTransportApplyRoute: typeof PortalTransportApplyRoute
+  PortalTransportIndexRoute: typeof PortalTransportIndexRoute
+}
+
+const PortalTransportRouteRouteChildren: PortalTransportRouteRouteChildren = {
+  PortalTransportApplyRoute: PortalTransportApplyRoute,
+  PortalTransportIndexRoute: PortalTransportIndexRoute,
+}
+
+const PortalTransportRouteRouteWithChildren =
+  PortalTransportRouteRoute._addFileChildren(PortalTransportRouteRouteChildren)
+
+interface PortalRouteRouteChildren {
+  PortalApplicationsRouteRoute: typeof PortalApplicationsRouteRouteWithChildren
+  PortalLicensesRouteRoute: typeof PortalLicensesRouteRouteWithChildren
+  PortalNaturalResourcesRouteRoute: typeof PortalNaturalResourcesRouteRouteWithChildren
+  PortalParkingRouteRoute: typeof PortalParkingRouteRouteWithChildren
+  PortalPaymentsRouteRoute: typeof PortalPaymentsRouteRouteWithChildren
+  PortalPermitsRouteRoute: typeof PortalPermitsRouteRouteWithChildren
+  PortalProfileRouteRoute: typeof PortalProfileRouteRouteWithChildren
+  PortalPropertyRouteRoute: typeof PortalPropertyRouteRouteWithChildren
+  PortalSanitationRouteRoute: typeof PortalSanitationRouteRouteWithChildren
+  PortalTransportRouteRoute: typeof PortalTransportRouteRouteWithChildren
+  PortalIndexRoute: typeof PortalIndexRoute
+}
+
+const PortalRouteRouteChildren: PortalRouteRouteChildren = {
+  PortalApplicationsRouteRoute: PortalApplicationsRouteRouteWithChildren,
+  PortalLicensesRouteRoute: PortalLicensesRouteRouteWithChildren,
+  PortalNaturalResourcesRouteRoute:
+    PortalNaturalResourcesRouteRouteWithChildren,
+  PortalParkingRouteRoute: PortalParkingRouteRouteWithChildren,
+  PortalPaymentsRouteRoute: PortalPaymentsRouteRouteWithChildren,
+  PortalPermitsRouteRoute: PortalPermitsRouteRouteWithChildren,
+  PortalProfileRouteRoute: PortalProfileRouteRouteWithChildren,
+  PortalPropertyRouteRoute: PortalPropertyRouteRouteWithChildren,
+  PortalSanitationRouteRoute: PortalSanitationRouteRouteWithChildren,
+  PortalTransportRouteRoute: PortalTransportRouteRouteWithChildren,
+  PortalIndexRoute: PortalIndexRoute,
+}
+
+const PortalRouteRouteWithChildren = PortalRouteRoute._addFileChildren(
+  PortalRouteRouteChildren,
+)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRouteRoute: AdminRouteRouteWithChildren,
+  PortalRouteRoute: PortalRouteRouteWithChildren,
+  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
