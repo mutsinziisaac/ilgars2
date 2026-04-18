@@ -1,173 +1,223 @@
 import { createFileRoute } from "@tanstack/react-router"
-import { useState } from "react"
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
-import { Label } from "@/components/ui/label"
-import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
+import { useMemo, useState } from "react"
+import { BackButton } from "@/components/shared/back-button"
 import { DataTable, type Column } from "@/components/shared/data-table"
 import { StatusBadge } from "@/components/shared/status-badge"
+import { Button } from "@/components/ui/button"
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Input } from "@/components/ui/input"
+import { Label } from "@/components/ui/label"
 import { useAuth } from "@/lib/auth-context"
-import { getPayments } from "@/data/payments"
 import { formatCurrencyFull, formatDate } from "@/lib/format"
-import type { Payment } from "@/data/types"
-import { CheckCircleIcon, CreditCardIcon, SmartphoneIcon, BuildingIcon, WalletIcon, ReceiptTextIcon, HistoryIcon } from "lucide-react"
+import { getPayments } from "@/data/payments"
+import { getWalletBalance, getWalletTransactions, topUpWallet } from "@/data/parking"
+import type { Payment, WalletTransaction } from "@/data/types"
+import { CreditCardIcon, HistoryIcon, LandmarkIcon, SmartphoneIcon, WalletIcon } from "lucide-react"
 import { toast } from "sonner"
 
 export const Route = createFileRoute("/portal/payments/")({ component: PaymentsPage })
 
 const BTN = "bg-portal-primary text-portal-primary-foreground hover:!bg-portal-primary-hover"
 
+const topUpMethods = [
+  { id: "mpesa", label: "M-Pesa", logo: "/mpesa.png", icon: SmartphoneIcon },
+  { id: "emola", label: "e-Mola", logo: "/emola.png", icon: SmartphoneIcon },
+  { id: "mkesh", label: "mKesh", logo: "/mkesh.png", icon: SmartphoneIcon },
+  { id: "stanbic", label: "Stanbic Bank", logo: "/bank.jpeg", icon: LandmarkIcon },
+  { id: "card", label: "Card", logo: null, icon: CreditCardIcon },
+] as const
+
+const quickAmounts = [10000, 50000, 100000, 300000]
+
 function PaymentsPage() {
   const { isAuthenticated, country } = useAuth()
-  const [payRef, setPayRef] = useState("")
-  const [payMethod, setPayMethod] = useState("mobile_money")
-  const [paid, setPaid] = useState(false)
-  const [showHistory, setShowHistory] = useState(false)
+  const [walletBalance, setWalletBalance] = useState(getWalletBalance)
+  const [walletTransactions, setWalletTransactions] = useState(getWalletTransactions)
+  const [topUpAmount, setTopUpAmount] = useState("300000")
+  const [topUpMethod, setTopUpMethod] = useState<(typeof topUpMethods)[number]["id"]>("mpesa")
 
   const payments = getPayments({ country })
-  const paymentAmount = 150000
+  const combinedHistory = useMemo(() => {
+    const walletHistory = walletTransactions.map((tx) => ({
+      id: tx.id,
+      reference: tx.id.toUpperCase(),
+      title: tx.description,
+      amount: tx.amount,
+      method: getWalletMethodLabel(tx),
+      status: tx.amount > 0 ? "completed" : "completed",
+      date: tx.date,
+      source: "wallet" as const,
+    }))
 
-  const columns: Column<Payment>[] = [
-    { key: "referenceNumber", header: "Reference", cell: (r) => <span className="font-mono text-xs">{r.referenceNumber}</span>, sortable: true },
-    { key: "payerName", header: "Payer", sortable: true },
-    { key: "amount", header: "Amount", cell: (r) => formatCurrencyFull(r.amount, country), sortable: true },
-    { key: "type", header: "Type", cell: (r) => <span className="capitalize">{r.type.replace(/_/g, " ")}</span> },
-    { key: "method", header: "Method", cell: (r) => <span className="capitalize">{r.method.replace(/_/g, " ")}</span> },
-    { key: "date", header: "Date", cell: (r) => formatDate(r.date), sortable: true },
-    { key: "status", header: "Status", cell: (r) => <StatusBadge status={r.status === "completed" ? "paid" : r.status} /> },
+    const paymentHistory = payments.slice(0, 20).map((payment) => ({
+      id: payment.id,
+      reference: payment.referenceNumber,
+      title: payment.payerName,
+      amount: payment.amount,
+      method: payment.method.replace(/_/g, " "),
+      status: payment.status,
+      date: payment.date,
+      source: "payment" as const,
+    }))
+
+    return [...walletHistory, ...paymentHistory].sort((a, b) => b.date.localeCompare(a.date))
+  }, [payments, walletTransactions])
+
+  const columns: Column<(typeof combinedHistory)[number]>[] = [
+    { key: "reference", header: "Reference", cell: (row) => <span className="font-mono text-xs">{row.reference}</span>, sortable: true },
+    { key: "title", header: "Description", sortable: true },
+    {
+      key: "amount",
+      header: "Amount",
+      cell: (row) => (
+        <span className={row.amount >= 0 ? "font-semibold text-emerald-600" : "font-semibold text-foreground"}>
+          {row.amount >= 0 ? "+" : "-"}{formatCurrencyFull(Math.abs(row.amount), country)}
+        </span>
+      ),
+      sortable: true,
+    },
+    { key: "method", header: "Method", cell: (row) => <span className="capitalize">{row.method}</span> },
+    { key: "date", header: "Date", cell: (row) => formatDate(row.date), sortable: true },
+    { key: "status", header: "Status", cell: (row) => <StatusBadge status={row.status === "completed" ? "paid" : row.status} /> },
   ]
 
-  if (paid) {
+  const selectedMethod = topUpMethods.find((method) => method.id === topUpMethod) ?? topUpMethods[0]
+  const amountValue = Number.parseInt(topUpAmount || "0", 10) || 0
+
+  const handleTopUp = () => {
+    if (!amountValue || amountValue <= 0) return
+    const result = topUpWallet(amountValue, selectedMethod.label)
+    setWalletBalance(result.balance)
+    setWalletTransactions(getWalletTransactions())
+    toast.success(`${formatCurrencyFull(amountValue, country)} added to wallet`)
+  }
+
+  if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-md px-4 py-16 text-center space-y-6">
-        <div className="mx-auto flex size-14 items-center justify-center rounded-full bg-portal-primary/10">
-          <CheckCircleIcon className="size-7 text-portal-primary" />
-        </div>
-        <h1 className="text-2xl font-bold tracking-tight">Payment Successful!</h1>
-        <p className="text-muted-foreground text-sm">Your transaction has been processed and a receipt is available below.</p>
-        <Card className="border-border/60 shadow-sm overflow-hidden">
-          <div className="h-0.5 bg-portal-primary" />
-          <CardContent className="p-5 text-sm text-left space-y-3">
-            <div className="flex justify-between"><span className="text-muted-foreground">Receipt</span><span className="font-mono font-bold text-portal-primary">RCP-{Date.now().toString(36).toUpperCase()}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Reference</span><span className="font-medium">{payRef}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Amount</span><span className="font-bold">{formatCurrencyFull(paymentAmount, country)}</span></div>
-            <div className="flex justify-between"><span className="text-muted-foreground">Method</span><span className="capitalize font-medium">{payMethod.replace(/_/g, " ")}</span></div>
+      <div className="mx-auto max-w-4xl px-4 py-16">
+        <Card className="border-border/60 border-dashed">
+          <CardContent className="space-y-4 p-10 text-center">
+            <div className="mx-auto flex size-12 items-center justify-center rounded-full bg-portal-primary/10">
+              <WalletIcon className="size-6 text-portal-primary" />
+            </div>
+            <div className="space-y-1">
+              <h1 className="text-2xl font-bold tracking-tight">Payments</h1>
+              <p className="text-sm text-muted-foreground">Sign in to access your wallet and payment history.</p>
+            </div>
+            <Button className={BTN} onClick={() => (window.location.href = "/login")}>Sign In</Button>
           </CardContent>
         </Card>
-        <Button className={BTN} onClick={() => { setPaid(false); setPayRef("") }}>Make Another Payment</Button>
       </div>
     )
   }
 
-  const methods = [
-    { value: "mobile_money", label: "Mobile Money", icon: SmartphoneIcon },
-    { value: "bank_transfer", label: "Bank Transfer", icon: BuildingIcon },
-    { value: "card", label: "Card", icon: CreditCardIcon },
-  ]
-
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10 space-y-8">
-      <div className="space-y-1">
-        <div className="flex items-center gap-2.5">
-          <div className="flex size-9 items-center justify-center rounded-lg bg-portal-primary/10">
-            <WalletIcon className="size-5 text-portal-primary" />
-          </div>
-          <div>
+    <div className="min-h-screen bg-muted/40">
+      <div className="mx-auto max-w-6xl px-4 py-10 space-y-8">
+        <div className="space-y-1">
+          <div className="flex items-center gap-3">
+            <BackButton />
             <h1 className="text-2xl font-bold tracking-tight">Payments</h1>
-            <p className="text-muted-foreground text-sm">Pay bills, view receipts, and track payment history</p>
           </div>
+          <p className="text-sm text-muted-foreground">Top up your wallet and review payment history.</p>
+        </div>
+
+        <div className="grid gap-6 xl:grid-cols-[0.95fr_1.45fr]">
+          <Card className="overflow-hidden border-border/60 shadow-sm">
+            <CardHeader className="border-b pb-4">
+              <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                <WalletIcon className="size-5 text-portal-primary" />
+                Wallet
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-6 p-6">
+              <div className="rounded-2xl border border-portal-primary/15 bg-gradient-to-br from-portal-primary/[0.08] via-background to-background p-5">
+                <p className="text-xs uppercase tracking-[0.22em] text-muted-foreground">Available Balance</p>
+                <p className="mt-3 text-4xl font-bold tracking-tight">{formatCurrencyFull(walletBalance, country)}</p>
+                <p className="mt-2 text-sm text-muted-foreground">Ready for permits, transport, parking, property, and other portal payments.</p>
+              </div>
+
+              <div className="space-y-3">
+                <Label>Top up amount</Label>
+                <div className="flex flex-wrap gap-2">
+                  {quickAmounts.map((amount) => (
+                    <Button
+                      key={amount}
+                      type="button"
+                      size="sm"
+                      variant={topUpAmount === String(amount) ? "default" : "outline"}
+                      className={topUpAmount === String(amount) ? BTN : ""}
+                      onClick={() => setTopUpAmount(String(amount))}
+                    >
+                      {formatCurrencyFull(amount, country)}
+                    </Button>
+                  ))}
+                </div>
+                <Input
+                  type="number"
+                  value={topUpAmount}
+                  onChange={(event) => setTopUpAmount(event.target.value)}
+                  placeholder="Enter top-up amount"
+                />
+              </div>
+
+              <div className="space-y-3">
+                <Label>Top up method</Label>
+                <div className="grid gap-3">
+                  {topUpMethods.map((method) => {
+                    const active = topUpMethod === method.id
+                    return (
+                      <button
+                        key={method.id}
+                        type="button"
+                        onClick={() => setTopUpMethod(method.id)}
+                        className={`flex items-center gap-3 rounded-xl border px-3 py-3 text-left transition-all ${active ? "border-portal-primary bg-portal-primary/5 shadow-sm shadow-portal-primary/10" : "hover:border-portal-primary/30 hover:bg-muted/40"}`}
+                      >
+                        <div className="flex h-11 w-16 shrink-0 items-center justify-center overflow-hidden rounded-lg border bg-white px-2 py-1">
+                          {method.logo ? <img src={method.logo} alt={method.label} className="max-h-full max-w-full object-contain" /> : <method.icon className="size-5 text-muted-foreground" />}
+                        </div>
+                        <div className="min-w-0 flex-1">
+                          <p className="text-sm font-medium">{method.label}</p>
+                          <p className="text-xs text-muted-foreground">{method.id === "stanbic" ? "Direct bank top-up" : method.id === "card" ? "Visa or Mastercard" : "Instant mobile wallet top-up"}</p>
+                        </div>
+                        <div className={`size-4 rounded-full border-2 ${active ? "border-portal-primary bg-portal-primary" : "border-muted-foreground/30"}`}>
+                          {active && <span className="block size-full rounded-full ring-2 ring-white ring-inset" />}
+                        </div>
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+
+              <Button className={`w-full ${BTN}`} onClick={handleTopUp} disabled={amountValue <= 0}>
+                Top Up {amountValue > 0 ? formatCurrencyFull(amountValue, country) : ""}
+              </Button>
+            </CardContent>
+          </Card>
+
+          <Card className="overflow-hidden border-border/60 shadow-sm">
+            <CardHeader className="border-b pb-4">
+              <CardTitle className="flex items-center gap-2 text-base font-semibold">
+                <HistoryIcon className="size-5 text-portal-primary" />
+                Payment History
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="p-6">
+              <DataTable
+                data={combinedHistory}
+                columns={columns}
+                searchable
+                searchPlaceholder="Search by reference, description, or method..."
+              />
+            </CardContent>
+          </Card>
         </div>
       </div>
-
-      {/* Quick stats for authenticated users */}
-      {isAuthenticated && (
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-          {[
-            { label: "Total Paid", value: formatCurrencyFull(payments.filter(p => p.status === "completed").reduce((s, p) => s + p.amount, 0), country), icon: ReceiptTextIcon },
-            { label: "Pending", value: formatCurrencyFull(payments.filter(p => p.status === "pending").reduce((s, p) => s + p.amount, 0), country), icon: HistoryIcon },
-            { label: "Transactions", value: String(payments.length), icon: CreditCardIcon },
-          ].map((stat) => (
-            <Card key={stat.label} className="border-border/60">
-              <CardContent className="flex items-center gap-4 p-5">
-                <div className="flex size-10 shrink-0 items-center justify-center rounded-lg bg-portal-primary/10">
-                  <stat.icon className="size-5 text-portal-primary" />
-                </div>
-                <div>
-                  <p className="text-xs text-muted-foreground">{stat.label}</p>
-                  <p className="text-lg font-bold tracking-tight">{stat.value}</p>
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-      )}
-
-      <Card className="group relative overflow-hidden border-border/60 shadow-sm">
-        <div className="absolute inset-x-0 top-0 h-0.5 bg-portal-primary" />
-        <CardHeader className="pb-3">
-          <CardTitle className="text-base font-semibold">Pay Now</CardTitle>
-          <p className="text-muted-foreground text-sm">Enter a reference or bill number to make a payment — no login required</p>
-        </CardHeader>
-        <CardContent className="space-y-5">
-          <div className="space-y-1.5">
-            <Label>Reference / Bill Number</Label>
-            <Input value={payRef} onChange={(e) => setPayRef(e.target.value)} placeholder="Enter reference number" className="focus-visible:ring-portal-primary/40" />
-          </div>
-          {payRef && (
-            <>
-              <div className="rounded-lg bg-portal-primary/[0.03] border border-portal-primary/10 p-4 text-sm">
-                <div className="flex justify-between"><span className="text-muted-foreground">Amount Due</span><span className="font-bold text-portal-primary">{formatCurrencyFull(paymentAmount, country)}</span></div>
-              </div>
-              <div className="space-y-2">
-                <Label>Payment Method</Label>
-                <RadioGroup value={payMethod} onValueChange={setPayMethod} className="grid grid-cols-3 gap-3">
-                  {methods.map((m) => (
-                    <label key={m.value} className={`flex flex-col items-center gap-2 rounded-lg border p-4 cursor-pointer transition-all duration-200 ${payMethod === m.value ? "border-portal-primary bg-portal-primary/5 shadow-sm shadow-portal-primary/10" : "hover:bg-muted/50 hover:border-portal-primary/30"}`}>
-                      <RadioGroupItem value={m.value} className="sr-only" />
-                      <m.icon className={`size-5 ${payMethod === m.value ? "text-portal-primary" : "text-muted-foreground"}`} />
-                      <span className="text-xs font-medium">{m.label}</span>
-                    </label>
-                  ))}
-                </RadioGroup>
-              </div>
-              <Button className={`w-full ${BTN}`} onClick={() => { toast.success("Processing payment..."); setTimeout(() => setPaid(true), 500) }}>
-                Pay {formatCurrencyFull(paymentAmount, country)}
-              </Button>
-            </>
-          )}
-        </CardContent>
-      </Card>
-
-      {isAuthenticated && (
-        <Card className="border-border/60 shadow-sm overflow-hidden">
-          <CardHeader>
-            <div className="flex items-center justify-between">
-              <CardTitle className="text-base font-semibold">Payment History</CardTitle>
-              <Button variant="outline" size="sm" className="border-portal-primary/25 text-portal-primary hover:bg-portal-primary/5" onClick={() => setShowHistory(!showHistory)}>
-                {showHistory ? "Hide" : "Show"} History
-              </Button>
-            </div>
-          </CardHeader>
-          {showHistory && (
-            <CardContent>
-              <DataTable data={payments.slice(0, 20)} columns={columns} searchable searchPlaceholder="Search payments..." />
-            </CardContent>
-          )}
-        </Card>
-      )}
-
-      {!isAuthenticated && (
-        <Card className="border-border/60 border-dashed">
-          <CardContent className="p-8 text-center space-y-3">
-            <div className="mx-auto flex size-10 items-center justify-center rounded-full bg-portal-primary/10">
-              <HistoryIcon className="size-5 text-portal-primary" />
-            </div>
-            <p className="text-muted-foreground text-sm">Sign in to view your payment history and transaction records</p>
-            <Button variant="outline" className="border-portal-primary/25 text-portal-primary hover:bg-portal-primary/5" onClick={() => window.location.href = "/login"}>Sign In</Button>
-          </CardContent>
-        </Card>
-      )}
     </div>
   )
+}
+
+function getWalletMethodLabel(transaction: WalletTransaction) {
+  const match = transaction.description.match(/via (.+)$/i)
+  return match?.[1] ?? "wallet"
 }

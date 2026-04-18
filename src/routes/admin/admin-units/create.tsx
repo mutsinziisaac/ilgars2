@@ -8,7 +8,7 @@ import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useAuth } from "@/lib/auth-context"
 import { COUNTRIES } from "@/lib/constants"
-import { getAdminUnits, getUnitChildren } from "@/data/admin-units"
+import { getAdminUnits, getAdminUnitChildren } from "@/data/admin-units"
 import { toast } from "sonner"
 
 export const Route = createFileRoute("/admin/admin-units/create")({
@@ -30,7 +30,7 @@ function CreateAdminUnit() {
     if (level === 0) return topUnits
     const parentId = parentSelections[level - 1]
     if (!parentId) return []
-    return getUnitChildren(parentId)
+    return getAdminUnitChildren(parentId)
   }
 
   const handleParentSelect = (level: number, value: string) => {

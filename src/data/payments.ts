@@ -7,9 +7,7 @@ function makePayments(): Payment[] {
   const methods: PaymentMethod[] = ["mobile_money", "bank_transfer", "card", "cash"]
   const statuses: PaymentStatus[] = ["completed", "completed", "completed", "completed", "pending", "failed"]
 
-  const ugNames = ["James Ochieng", "Rose Namuli", "Samuel Kato", "Diana Atim", "Brian Wasswa", "Kampala Traders Ltd", "Acme Investments Ltd", "Faith Namubiru", "Lake View Hotels Ltd", "David Okello"]
-  const keNames = ["Wambui Njoroge", "Peter Otieno", "Lucy Chebet", "Mohammed Hassan", "Catherine Mwangi", "Safari Holdings Ltd", "Eastgate Plaza Ltd", "James Kariuki", "Daniel Kipchoge", "Ruth Akinyi"]
-  const ghNames = ["Nana Akua Frimpong", "Emmanuel Tetteh", "Abigail Mensah", "Yaw Agyapong", "Mercy Adom", "Gold Coast Properties Ltd", "Western Gold Mining Co", "Kwame Asante", "Tema Development Corp", "Kofi Adjei"]
+  const mzNames = ["Carlos Mondlane", "Maria Tembe", "António Sitoe", "Rosa Cossa", "João Mabjaia", "Maputo Investimentos Lda", "Transportes Maputo Lda", "Graça Simbine", "Mercado Central Cooperativa", "Pedro Chissano"]
 
   const result: Payment[] = []
   let counter = 1
@@ -39,9 +37,7 @@ function makePayments(): Payment[] {
     }
   }
 
-  addPayments("UG", ugNames, 500000, 35)
-  addPayments("KE", keNames, 15000, 35)
-  addPayments("GH", ghNames, 800, 30)
+  addPayments("MZ", mzNames, 18000, 45)
 
   return result.sort((a, b) => b.date.localeCompare(a.date))
 }
@@ -103,10 +99,10 @@ export function getRevenueBySource(country: CountryCode): RevenueSourceItem[] {
       { name: "Other Permits", pct: 0.10 },
     ],
     transport: [
-      { name: "PSV Bus", pct: 0.28 },
-      { name: "PSV Taxi", pct: 0.22 },
-      { name: "PSV Minibus / Matatu", pct: 0.20 },
-      { name: "Boda Boda / TukTuk", pct: 0.18 },
+      { name: "Machimbombo", pct: 0.28 },
+      { name: "Chapa", pct: 0.26 },
+      { name: "Taxi", pct: 0.18 },
+      { name: "Motorizada", pct: 0.16 },
       { name: "Route Licensing", pct: 0.12 },
     ],
     property_rent: [

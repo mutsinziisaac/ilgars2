@@ -48,7 +48,7 @@ function CreateStation() {
             </div>
             <div>
               <Label htmlFor="name">Station Name</Label>
-              <Input id="name" placeholder="e.g. Kampala City Hall" required />
+              <Input id="name" placeholder="e.g. Conselho Municipal de Maputo" required />
             </div>
             <div>
               <Label htmlFor="date">Effective Date</Label>

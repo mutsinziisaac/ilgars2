@@ -3,7 +3,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/com
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
 import { ParkingMap } from "@/components/shared/parking-map"
@@ -39,7 +38,7 @@ export function BuyTicketTab({ zones }: { zones: ParkingZone[] }) {
           <div className="px-5 py-4 space-y-3">
             {/* Header */}
             <div className="text-center space-y-1">
-              <img src="/logo3.png" alt="" className="mx-auto size-10 object-contain" />
+              <img src="/mozambique.png" alt="" className="mx-auto size-12 object-contain" />
               <p className="text-[0.6rem] uppercase tracking-[0.2em] font-bold text-gray-500">Local Government Authority</p>
               <p className="text-sm font-extrabold uppercase tracking-wider">Parking Receipt</p>
               <div className="flex items-center gap-1.5 justify-center">
@@ -190,15 +189,26 @@ export function BuyTicketTab({ zones }: { zones: ParkingZone[] }) {
             </div>
             <div>
               <Label>Duration</Label>
-              <Select value={duration} onValueChange={setDuration}>
-                <SelectTrigger><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="1">1 Hour</SelectItem>
-                  <SelectItem value="2">2 Hours</SelectItem>
-                  <SelectItem value="4">4 Hours</SelectItem>
-                  <SelectItem value="8">Full Day (8 Hours)</SelectItem>
-                </SelectContent>
-              </Select>
+              <div className="grid grid-cols-4 gap-2 mt-1.5">
+                {[
+                  { value: "1", label: "1 Hour" },
+                  { value: "2", label: "2 Hours" },
+                  { value: "4", label: "4 Hours" },
+                  { value: "8", label: "Full Day" },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    onClick={() => setDuration(opt.value)}
+                    className={`rounded-lg border py-2 text-xs font-medium transition-all ${
+                      duration === opt.value
+                        ? "border-portal-primary bg-portal-primary text-white"
+                        : "border-border hover:border-portal-primary/40 hover:bg-portal-primary/5 hover:text-portal-primary"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
             {selectedZone && (
               <div className="rounded-lg bg-muted p-3 text-sm space-y-1">

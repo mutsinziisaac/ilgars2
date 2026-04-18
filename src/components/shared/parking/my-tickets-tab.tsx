@@ -5,10 +5,10 @@ import { Badge } from "@/components/ui/badge"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { useAuth } from "@/lib/auth-context"
-import { getIssuedTickets, updateTicketStatus } from "@/data/parking"
+import { canAffordWithWallet, getIssuedTickets, getWalletBalance, spendWallet, updateTicketStatus } from "@/data/parking"
 import { formatCurrencyFull, formatDateTime } from "@/lib/format"
 import type { IssuedTicket, IssuedTicketStatus } from "@/data/types"
-import { AlertCircleIcon, CheckCircleIcon, ClockIcon, CreditCardIcon, SmartphoneIcon, WalletIcon, ShieldCheckIcon, LogInIcon } from "lucide-react"
+import { AlertCircleIcon, CheckCircleIcon, ClockIcon, CreditCardIcon, SmartphoneIcon, WalletIcon, ShieldCheckIcon, LogInIcon, CarIcon, MapPinIcon, CalendarIcon } from "lucide-react"
 import { toast } from "sonner"
 
 const statusConfig: Record<IssuedTicketStatus, { label: string; color: string; icon: typeof CheckCircleIcon }> = {
@@ -24,6 +24,7 @@ export function MyTicketsTab() {
   const [tickets, setTickets] = useState(() => getIssuedTickets(country))
   const [payingTicket, setPayingTicket] = useState<IssuedTicket | null>(null)
   const [payMethod, setPayMethod] = useState("mobile_money")
+  const [walletBalance, setWalletBalance] = useState(getWalletBalance)
 
   if (!isAuthenticated) {
     return (
@@ -39,6 +40,15 @@ export function MyTicketsTab() {
 
   const handlePay = () => {
     if (!payingTicket) return
+    if (payMethod === "wallet") {
+      const walletPayment = spendWallet(payingTicket.amount, `Payment for ${payingTicket.ticketNumber} — ${payingTicket.zoneName}`, "ticket_payment")
+      if (!walletPayment.success) {
+        toast.error("Insufficient wallet balance")
+        setWalletBalance(getWalletBalance())
+        return
+      }
+      setWalletBalance(walletPayment.balance)
+    }
     updateTicketStatus(payingTicket.id, "paid")
     setTickets(getIssuedTickets(country))
     setPayingTicket(null)
@@ -73,9 +83,9 @@ export function MyTicketsTab() {
                     </div>
                     <p className="text-sm text-muted-foreground">{ticket.reason}</p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
-                      <span>🚗 {ticket.vehicleReg}</span>
-                      <span>📍 {ticket.zoneName}</span>
-                      <span>📅 {formatDateTime(ticket.issueDate)}</span>
+                      <span className="flex items-center gap-1"><CarIcon className="size-3" /> {ticket.vehicleReg}</span>
+                      <span className="flex items-center gap-1"><MapPinIcon className="size-3" /> {ticket.zoneName}</span>
+                      <span className="flex items-center gap-1"><CalendarIcon className="size-3" /> {formatDateTime(ticket.issueDate)}</span>
                       <span>👮 {ticket.officerName}</span>
                     </div>
                   </div>
@@ -110,10 +120,11 @@ export function MyTicketsTab() {
               </div>
               <div>
                 <p className="text-sm font-medium mb-2">Payment Method</p>
-                <RadioGroup value={payMethod} onValueChange={setPayMethod} className="grid grid-cols-2 gap-3">
+                <RadioGroup value={payMethod} onValueChange={setPayMethod} className="grid grid-cols-3 gap-3">
                   {[
                     { value: "mobile_money", label: "Mobile Money", icon: SmartphoneIcon },
                     { value: "card", label: "Card", icon: CreditCardIcon },
+                    { value: "wallet", label: "Wallet", icon: WalletIcon },
                   ].map((m) => (
                     <label key={m.value} className={`flex flex-col items-center gap-2 rounded-lg border p-3 cursor-pointer transition-all ${payMethod === m.value ? "border-portal-primary bg-portal-primary/5" : "hover:border-portal-primary/30"}`}>
                       <RadioGroupItem value={m.value} className="sr-only" />
@@ -122,7 +133,13 @@ export function MyTicketsTab() {
                   ))}
                 </RadioGroup>
               </div>
-              <Button className="w-full bg-portal-primary hover:bg-portal-primary-hover text-white" onClick={handlePay}>
+              {payMethod === "wallet" && (
+                <div className="rounded-lg border border-portal-primary/15 bg-portal-primary/[0.04] p-3 text-sm space-y-1">
+                  <div className="flex justify-between"><span className="text-muted-foreground">Wallet Balance</span><span className="font-semibold">{formatCurrencyFull(walletBalance, country)}</span></div>
+                  <div className="flex justify-between"><span className="text-muted-foreground">Balance After</span><span className={canAffordWithWallet(payingTicket.amount) ? "font-semibold text-portal-primary" : "font-semibold text-destructive"}>{formatCurrencyFull(Math.max(walletBalance - payingTicket.amount, 0), country)}</span></div>
+                </div>
+              )}
+              <Button className="w-full bg-portal-primary hover:bg-portal-primary-hover text-white" disabled={payMethod === "wallet" && !canAffordWithWallet(payingTicket.amount)} onClick={handlePay}>
                 Pay {formatCurrencyFull(payingTicket.amount, country)}
               </Button>
             </div>

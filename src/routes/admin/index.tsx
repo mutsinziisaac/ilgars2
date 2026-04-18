@@ -10,7 +10,7 @@ import { useAuth } from "@/lib/auth-context"
 import { formatCurrency, formatDate } from "@/lib/format"
 import { getDashboardStats } from "@/data/dashboard-stats"
 import { getRevenueBySource } from "@/data/payments"
-import { getUgandaLGRevenue } from "@/data/revenue"
+import { getMozambiqueLGRevenue } from "@/data/revenue"
 import { getApplications } from "@/data/licenses"
 import {
   DollarSignIcon,
@@ -35,7 +35,7 @@ function AdminDashboard() {
   const { country } = useAuth()
   const stats = getDashboardStats(country)
   const revenueSources = getRevenueBySource(country)
-  const lgRevenue = getUgandaLGRevenue()
+  const lgRevenue = getMozambiqueLGRevenue()
   const recentApps = getApplications({ country }).slice(0, 10)
 
   const donutColors = ["var(--color-chart-1)", "var(--color-chart-2)", "var(--color-chart-3)", "var(--color-chart-4)", "var(--color-chart-5)"]
@@ -112,13 +112,13 @@ function AdminDashboard() {
 
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-base">Local Government Revenue Performance — Uganda</CardTitle>
+            <CardTitle className="text-base">Local Government Revenue Performance — Mozambique</CardTitle>
           </CardHeader>
           <CardContent className="h-[480px]">
             <RevenueHeatMap
               data={lgRevenue}
-              country="UG"
-              formatValue={(v) => formatCurrency(v, "UG")}
+              country="MZ"
+              formatValue={(v) => formatCurrency(v, "MZ")}
             />
           </CardContent>
         </Card>

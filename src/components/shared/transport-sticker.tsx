@@ -50,7 +50,7 @@ export function TransportSticker({ licenseNumber, vehicleReg, expiryDate }: Tran
 
         {/* Watermark logo */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <img src="/logo3.png" alt="" className="size-36 object-contain opacity-[0.05]" draggable={false} />
+          <img src="/mozambique.png" alt="" className="size-36 object-contain opacity-[0.05]" draggable={false} />
         </div>
 
         {/* Conic accent glow behind content */}
@@ -61,8 +61,8 @@ export function TransportSticker({ licenseNumber, vehicleReg, expiryDate }: Tran
 
         {/* Content */}
         <div className="absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-10 text-center">
-          <img src="/logo3.png" alt="" className="size-8 object-contain" />
-          <p className="text-[0.5rem] uppercase tracking-[0.25em] text-[oklch(0.52_0.17_155)] font-bold">PSV License</p>
+          <img src="/mozambique.png" alt="" className="size-8 object-contain" />
+          <p className="text-[0.5rem] uppercase tracking-[0.25em] text-[oklch(0.52_0.17_155)] font-bold">Transport License</p>
           <p className="font-mono text-[0.6rem] font-bold tracking-wider text-[oklch(0.40_0.14_155)] leading-tight">{licenseNumber}</p>
 
           {/* Kente mini divider */}

@@ -26,7 +26,7 @@ const offenses: Offense[] = [
   { id: "off-prop-002", module: "property", label: "Unapproved property modification", description: "Structural modifications without approval", defaultAmount: 750_000 },
   { id: "off-prop-003", module: "property", label: "Unpaid ground rent", description: "Failure to pay ground rent by the due date", defaultAmount: 200_000 },
   // Transport
-  { id: "off-trn-001", module: "transport", label: "Operating without PSV license", description: "Public service vehicle operating without a valid license", defaultAmount: 600_000 },
+  { id: "off-trn-001", module: "transport", label: "Operating without transport license", description: "Public transport vehicle operating without a valid municipal license", defaultAmount: 600_000 },
   { id: "off-trn-002", module: "transport", label: "Expired vehicle permit", description: "Operating a vehicle with an expired transport permit", defaultAmount: 350_000 },
   { id: "off-trn-003", module: "transport", label: "Unauthorized route operation", description: "Operating on a route not covered by the issued permit", defaultAmount: 450_000 },
   // Natural Resources

@@ -45,6 +45,7 @@ import { Route as PortalProfileIndexRouteImport } from './routes/portal/profile/
 import { Route as PortalPermitsIndexRouteImport } from './routes/portal/permits/index'
 import { Route as PortalPaymentsIndexRouteImport } from './routes/portal/payments/index'
 import { Route as PortalParkingIndexRouteImport } from './routes/portal/parking/index'
+import { Route as PortalNotificationsIndexRouteImport } from './routes/portal/notifications/index'
 import { Route as PortalNaturalResourcesIndexRouteImport } from './routes/portal/natural-resources/index'
 import { Route as PortalLicensesIndexRouteImport } from './routes/portal/licenses/index'
 import { Route as PortalApplicationsIndexRouteImport } from './routes/portal/applications/index'
@@ -71,6 +72,7 @@ import { Route as PortalPropertyGroundRentRouteImport } from './routes/portal/pr
 import { Route as PortalPropertyGarbageRouteImport } from './routes/portal/property/garbage'
 import { Route as PortalPermitsApplyRouteImport } from './routes/portal/permits/apply'
 import { Route as PortalPermitsPermitIdRouteImport } from './routes/portal/permits/$permitId'
+import { Route as PortalNaturalResourcesApplyRouteImport } from './routes/portal/natural-resources/apply'
 import { Route as PortalLicensesApplyRouteImport } from './routes/portal/licenses/apply'
 import { Route as PortalLicensesLicenseIdRouteImport } from './routes/portal/licenses/$licenseId'
 import { Route as AdminUsersCreateRouteImport } from './routes/admin/users/create'
@@ -272,6 +274,12 @@ const PortalParkingIndexRoute = PortalParkingIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PortalParkingRouteRoute,
 } as any)
+const PortalNotificationsIndexRoute =
+  PortalNotificationsIndexRouteImport.update({
+    id: '/notifications/',
+    path: '/notifications/',
+    getParentRoute: () => PortalRouteRoute,
+  } as any)
 const PortalNaturalResourcesIndexRoute =
   PortalNaturalResourcesIndexRouteImport.update({
     id: '/',
@@ -406,6 +414,12 @@ const PortalPermitsPermitIdRoute = PortalPermitsPermitIdRouteImport.update({
   path: '/$permitId',
   getParentRoute: () => PortalPermitsRouteRoute,
 } as any)
+const PortalNaturalResourcesApplyRoute =
+  PortalNaturalResourcesApplyRouteImport.update({
+    id: '/apply',
+    path: '/apply',
+    getParentRoute: () => PortalNaturalResourcesRouteRoute,
+  } as any)
 const PortalLicensesApplyRoute = PortalLicensesApplyRouteImport.update({
   id: '/apply',
   path: '/apply',
@@ -548,6 +562,7 @@ export interface FileRoutesByFullPath {
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
   '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/natural-resources/apply': typeof PortalNaturalResourcesApplyRoute
   '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
   '/portal/permits/apply': typeof PortalPermitsApplyRoute
   '/portal/property/garbage': typeof PortalPropertyGarbageRoute
@@ -574,6 +589,7 @@ export interface FileRoutesByFullPath {
   '/portal/applications/': typeof PortalApplicationsIndexRoute
   '/portal/licenses/': typeof PortalLicensesIndexRoute
   '/portal/natural-resources/': typeof PortalNaturalResourcesIndexRoute
+  '/portal/notifications/': typeof PortalNotificationsIndexRoute
   '/portal/parking/': typeof PortalParkingIndexRoute
   '/portal/payments/': typeof PortalPaymentsIndexRoute
   '/portal/permits/': typeof PortalPermitsIndexRoute
@@ -605,6 +621,7 @@ export interface FileRoutesByTo {
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
   '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/natural-resources/apply': typeof PortalNaturalResourcesApplyRoute
   '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
   '/portal/permits/apply': typeof PortalPermitsApplyRoute
   '/portal/property/garbage': typeof PortalPropertyGarbageRoute
@@ -631,6 +648,7 @@ export interface FileRoutesByTo {
   '/portal/applications': typeof PortalApplicationsIndexRoute
   '/portal/licenses': typeof PortalLicensesIndexRoute
   '/portal/natural-resources': typeof PortalNaturalResourcesIndexRoute
+  '/portal/notifications': typeof PortalNotificationsIndexRoute
   '/portal/parking': typeof PortalParkingIndexRoute
   '/portal/payments': typeof PortalPaymentsIndexRoute
   '/portal/permits': typeof PortalPermitsIndexRoute
@@ -688,6 +706,7 @@ export interface FileRoutesById {
   '/admin/users/create': typeof AdminUsersCreateRoute
   '/portal/licenses/$licenseId': typeof PortalLicensesLicenseIdRoute
   '/portal/licenses/apply': typeof PortalLicensesApplyRoute
+  '/portal/natural-resources/apply': typeof PortalNaturalResourcesApplyRoute
   '/portal/permits/$permitId': typeof PortalPermitsPermitIdRoute
   '/portal/permits/apply': typeof PortalPermitsApplyRoute
   '/portal/property/garbage': typeof PortalPropertyGarbageRoute
@@ -714,6 +733,7 @@ export interface FileRoutesById {
   '/portal/applications/': typeof PortalApplicationsIndexRoute
   '/portal/licenses/': typeof PortalLicensesIndexRoute
   '/portal/natural-resources/': typeof PortalNaturalResourcesIndexRoute
+  '/portal/notifications/': typeof PortalNotificationsIndexRoute
   '/portal/parking/': typeof PortalParkingIndexRoute
   '/portal/payments/': typeof PortalPaymentsIndexRoute
   '/portal/permits/': typeof PortalPermitsIndexRoute
@@ -772,6 +792,7 @@ export interface FileRouteTypes {
     | '/admin/users/create'
     | '/portal/licenses/$licenseId'
     | '/portal/licenses/apply'
+    | '/portal/natural-resources/apply'
     | '/portal/permits/$permitId'
     | '/portal/permits/apply'
     | '/portal/property/garbage'
@@ -798,6 +819,7 @@ export interface FileRouteTypes {
     | '/portal/applications/'
     | '/portal/licenses/'
     | '/portal/natural-resources/'
+    | '/portal/notifications/'
     | '/portal/parking/'
     | '/portal/payments/'
     | '/portal/permits/'
@@ -829,6 +851,7 @@ export interface FileRouteTypes {
     | '/admin/users/create'
     | '/portal/licenses/$licenseId'
     | '/portal/licenses/apply'
+    | '/portal/natural-resources/apply'
     | '/portal/permits/$permitId'
     | '/portal/permits/apply'
     | '/portal/property/garbage'
@@ -855,6 +878,7 @@ export interface FileRouteTypes {
     | '/portal/applications'
     | '/portal/licenses'
     | '/portal/natural-resources'
+    | '/portal/notifications'
     | '/portal/parking'
     | '/portal/payments'
     | '/portal/permits'
@@ -911,6 +935,7 @@ export interface FileRouteTypes {
     | '/admin/users/create'
     | '/portal/licenses/$licenseId'
     | '/portal/licenses/apply'
+    | '/portal/natural-resources/apply'
     | '/portal/permits/$permitId'
     | '/portal/permits/apply'
     | '/portal/property/garbage'
@@ -937,6 +962,7 @@ export interface FileRouteTypes {
     | '/portal/applications/'
     | '/portal/licenses/'
     | '/portal/natural-resources/'
+    | '/portal/notifications/'
     | '/portal/parking/'
     | '/portal/payments/'
     | '/portal/permits/'
@@ -1213,6 +1239,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PortalParkingIndexRouteImport
       parentRoute: typeof PortalParkingRouteRoute
     }
+    '/portal/notifications/': {
+      id: '/portal/notifications/'
+      path: '/notifications'
+      fullPath: '/portal/notifications/'
+      preLoaderRoute: typeof PortalNotificationsIndexRouteImport
+      parentRoute: typeof PortalRouteRoute
+    }
     '/portal/natural-resources/': {
       id: '/portal/natural-resources/'
       path: '/'
@@ -1394,6 +1427,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/portal/permits/$permitId'
       preLoaderRoute: typeof PortalPermitsPermitIdRouteImport
       parentRoute: typeof PortalPermitsRouteRoute
+    }
+    '/portal/natural-resources/apply': {
+      id: '/portal/natural-resources/apply'
+      path: '/apply'
+      fullPath: '/portal/natural-resources/apply'
+      preLoaderRoute: typeof PortalNaturalResourcesApplyRouteImport
+      parentRoute: typeof PortalNaturalResourcesRouteRoute
     }
     '/portal/licenses/apply': {
       id: '/portal/licenses/apply'
@@ -1776,11 +1816,13 @@ const PortalLicensesRouteRouteWithChildren =
   PortalLicensesRouteRoute._addFileChildren(PortalLicensesRouteRouteChildren)
 
 interface PortalNaturalResourcesRouteRouteChildren {
+  PortalNaturalResourcesApplyRoute: typeof PortalNaturalResourcesApplyRoute
   PortalNaturalResourcesIndexRoute: typeof PortalNaturalResourcesIndexRoute
 }
 
 const PortalNaturalResourcesRouteRouteChildren: PortalNaturalResourcesRouteRouteChildren =
   {
+    PortalNaturalResourcesApplyRoute: PortalNaturalResourcesApplyRoute,
     PortalNaturalResourcesIndexRoute: PortalNaturalResourcesIndexRoute,
   }
 
@@ -1900,6 +1942,7 @@ interface PortalRouteRouteChildren {
   PortalSanitationRouteRoute: typeof PortalSanitationRouteRouteWithChildren
   PortalTransportRouteRoute: typeof PortalTransportRouteRouteWithChildren
   PortalIndexRoute: typeof PortalIndexRoute
+  PortalNotificationsIndexRoute: typeof PortalNotificationsIndexRoute
 }
 
 const PortalRouteRouteChildren: PortalRouteRouteChildren = {
@@ -1915,6 +1958,7 @@ const PortalRouteRouteChildren: PortalRouteRouteChildren = {
   PortalSanitationRouteRoute: PortalSanitationRouteRouteWithChildren,
   PortalTransportRouteRoute: PortalTransportRouteRouteWithChildren,
   PortalIndexRoute: PortalIndexRoute,
+  PortalNotificationsIndexRoute: PortalNotificationsIndexRoute,
 }
 
 const PortalRouteRouteWithChildren = PortalRouteRoute._addFileChildren(

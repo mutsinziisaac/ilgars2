@@ -65,13 +65,13 @@ export function LicenseCertificate({
 
         {/* Watermark */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-          <img src="/logo3.png" alt="" className="size-80 object-contain opacity-[0.04]" draggable={false} />
+          <img src="/mozambique.png" alt="" className="size-80 object-contain opacity-[0.04]" draggable={false} />
         </div>
 
         {/* Content */}
         <div className="relative flex flex-col items-center h-full px-12 py-10 text-center">
           {/* Logo */}
-          <img src="/logo3.png" alt="" className="size-20 object-contain" />
+          <img src="/mozambique.png" alt="" className="size-20 object-contain" />
 
           {/* Authority */}
           <p className="mt-3 text-[0.65rem] uppercase tracking-[0.25em] text-gray-500 font-semibold">

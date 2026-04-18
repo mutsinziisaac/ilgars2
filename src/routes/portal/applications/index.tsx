@@ -1,181 +1,156 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
+import { useState, useMemo } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { StatusBadge } from "@/components/shared/status-badge"
 import { useAuth } from "@/lib/auth-context"
 import { getApplications } from "@/data/licenses"
-import { getIssuedDocuments } from "@/data/documents"
-import { formatDate, formatCurrencyFull } from "@/lib/format"
-import { EmptyState } from "@/components/shared/empty-state"
-import { FileTextIcon, AlertTriangleIcon, ShieldAlertIcon, ClockIcon } from "lucide-react"
+import { formatDate } from "@/lib/format"
+import { BackButton } from "@/components/shared/back-button"
+import { cn } from "@/lib/utils"
+import { FileTextIcon, SearchIcon, ArrowRightIcon, InboxIcon, UserIcon } from "lucide-react"
 
 export const Route = createFileRoute("/portal/applications/")({ component: MyApplications })
 
-const LATE_FEE_RATE = 0.5 // 50% late compliance fee
-const LATE_FEE_THRESHOLD_DAYS = 60 // 2 months
+const BTN = "bg-portal-primary text-portal-primary-foreground hover:!bg-portal-primary-hover"
 
-// Rough renewal fee by description keyword
-function estimateRenewalFee(description: string): number {
-  const d = description.toLowerCase()
-  if (d.includes("trade")) return 500_000
-  if (d.includes("concert")) return 500_000
-  if (d.includes("food")) return 250_000
-  if (d.includes("market")) return 80_000
-  if (d.includes("transport") || d.includes("psv")) return 350_000
-  if (d.includes("business") || d.includes("operating") || d.includes("permit")) return 450_000
-  return 300_000
+const filters = [
+  { label: "All", value: "all" },
+  { label: "Pending", value: "pending" },
+  { label: "Approved", value: "approved" },
+  { label: "Rejected", value: "rejected" },
+]
+
+function statusGroup(status: string) {
+  if (["submitted", "under_review", "inspection_scheduled", "inspection_complete", "payment_pending", "draft"].includes(status)) return "pending"
+  if (["approved", "issued"].includes(status)) return "approved"
+  if (["rejected", "revoked", "expired"].includes(status)) return "rejected"
+  return "pending"
 }
 
 function MyApplications() {
   const { isAuthenticated, country } = useAuth()
+  const [search, setSearch] = useState("")
+  const [filter, setFilter] = useState("all")
 
   if (!isAuthenticated) {
     return (
-      <div className="mx-auto max-w-lg px-4 py-16">
-        <EmptyState
-          icon={FileTextIcon}
-          title="Sign in to view your applications"
-          description="You need to be signed in to see your application history"
-          actionLabel="Sign In"
-          onAction={() => window.location.href = "/login"}
-        />
+      <div className="min-h-screen bg-muted/40">
+        <div className="mx-auto max-w-md px-4 py-20 text-center space-y-6">
+          <div className="mx-auto flex size-16 items-center justify-center rounded-2xl bg-portal-primary/10">
+            <UserIcon className="size-8 text-portal-primary" />
+          </div>
+          <div className="space-y-2">
+            <h1 className="text-2xl font-bold tracking-tight">Sign in to view applications</h1>
+            <p className="text-muted-foreground text-sm">You need to be signed in to see your application history.</p>
+          </div>
+          <Button className={`gap-2 rounded-xl ${BTN}`} asChild>
+            <Link to="/login">Sign In <ArrowRightIcon className="size-4" /></Link>
+          </Button>
+        </div>
       </div>
     )
   }
 
   const apps = getApplications({ country })
-  const docs = getIssuedDocuments(country)
-  const now = new Date()
 
-  // Categorize documents
-  const expiringSoon = docs.filter((d) => {
-    if (!d.expiryDate || d.status === "revoked") return false
-    const diff = (new Date(d.expiryDate).getTime() - now.getTime()) / (1000 * 60 * 60 * 24)
-    return diff > 0 && diff <= 60
-  })
+  const filtered = useMemo(() => {
+    let list = apps
+    if (filter !== "all") list = list.filter((a) => statusGroup(a.status) === filter)
+    if (search.trim()) {
+      const q = search.toLowerCase()
+      list = list.filter((a) => a.referenceNumber.toLowerCase().includes(q) || a.typeName.toLowerCase().includes(q))
+    }
+    return list
+  }, [apps, filter, search])
 
-  const expiredWithFee = docs.filter((d) => {
-    if (!d.expiryDate || d.type !== "license" || d.status === "revoked") return false
-    const diff = (now.getTime() - new Date(d.expiryDate).getTime()) / (1000 * 60 * 60 * 24)
-    return diff >= LATE_FEE_THRESHOLD_DAYS
-  }).slice(0, 2)
-
-  const expiredRecent = docs.filter((d) => {
-    if (!d.expiryDate || d.status === "revoked") return false
-    const diff = (now.getTime() - new Date(d.expiryDate).getTime()) / (1000 * 60 * 60 * 24)
-    return diff > 0 && diff < LATE_FEE_THRESHOLD_DAYS
-  })
+  const counts = useMemo(() => ({
+    all: apps.length,
+    pending: apps.filter((a) => statusGroup(a.status) === "pending").length,
+    approved: apps.filter((a) => statusGroup(a.status) === "approved").length,
+    rejected: apps.filter((a) => statusGroup(a.status) === "rejected").length,
+  }), [apps])
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-8 space-y-8">
-      <h1 className="text-2xl font-bold">My Applications & Documents</h1>
-
-      {/* Late compliance fee alerts */}
-      {expiredWithFee.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-red-600 dark:text-red-400">
-            <ShieldAlertIcon className="size-5" />
-            <h2 className="font-semibold text-sm">Late Compliance Fee — 50% Surcharge</h2>
+    <div className="min-h-screen bg-muted/40">
+      <div className="mx-auto max-w-4xl px-4 py-10 space-y-6">
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-3">
+              <BackButton />
+              <h1 className="text-2xl font-bold tracking-tight">My Applications</h1>
+            </div>
+            <p className="text-sm text-muted-foreground mt-1">Track and manage all your submitted applications</p>
           </div>
-          {expiredWithFee.map((doc) => {
-            const renewalFee = estimateRenewalFee(doc.description)
-            const lateFee = Math.round(renewalFee * LATE_FEE_RATE)
-            const daysExpired = Math.floor((now.getTime() - new Date(doc.expiryDate!).getTime()) / (1000 * 60 * 60 * 24))
-            return (
-              <Card key={doc.id} className="border-red-200 dark:border-red-900/50 bg-red-50/50 dark:bg-red-950/20">
-                <CardContent className="p-4 space-y-2">
-                  <div className="flex items-start justify-between gap-3">
-                    <div>
-                      <p className="font-medium text-sm">{doc.description}</p>
-                      <p className="text-xs text-muted-foreground">{doc.documentNumber} · Expired {formatDate(doc.expiryDate!)} ({daysExpired} days ago)</p>
-                    </div>
-                    <Badge variant="outline" className="border-0 bg-red-100 text-red-800 dark:bg-red-900/40 dark:text-red-400 shrink-0">Expired</Badge>
-                  </div>
-                  <div className="rounded-md bg-red-100/80 dark:bg-red-900/30 p-2.5 text-xs space-y-1">
-                    <div className="flex justify-between"><span className="text-muted-foreground">Renewal fee</span><span>{formatCurrencyFull(renewalFee, country)}</span></div>
-                    <div className="flex justify-between text-red-700 dark:text-red-400 font-medium"><span>Late compliance fee (50%)</span><span>+ {formatCurrencyFull(lateFee, country)}</span></div>
-                    <div className="border-t border-red-200 dark:border-red-800 pt-1 flex justify-between font-semibold"><span>Total due</span><span>{formatCurrencyFull(renewalFee + lateFee, country)}</span></div>
-                  </div>
-                  <Button size="sm" className="w-full bg-red-600 hover:bg-red-700 text-white">Renew & Pay Now</Button>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
-      )}
-
-      {/* Recently expired (under 2 months — no late fee yet) */}
-      {expiredRecent.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-orange-600 dark:text-orange-400">
-            <ClockIcon className="size-5" />
-            <h2 className="font-semibold text-sm">Recently Expired — Renew Before Late Fee Applies</h2>
+          <div className="relative w-full sm:w-72">
+            <SearchIcon className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-muted-foreground" />
+            <input
+              type="text"
+              placeholder="Search by reference or type..."
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              className="w-full rounded-xl border border-border bg-card py-2 pl-9 pr-4 text-sm outline-none focus:ring-2 focus:ring-portal-primary/30 transition-all"
+            />
           </div>
-          {expiredRecent.map((doc) => {
-            const daysExpired = Math.floor((now.getTime() - new Date(doc.expiryDate!).getTime()) / (1000 * 60 * 60 * 24))
-            const daysUntilFee = LATE_FEE_THRESHOLD_DAYS - daysExpired
-            return (
-              <Card key={doc.id} className="border-orange-200 dark:border-orange-900/50">
-                <CardContent className="flex items-center gap-4 p-4">
-                  <div className="flex-1">
-                    <p className="font-medium text-sm">{doc.description}</p>
-                    <p className="text-xs text-muted-foreground">{doc.documentNumber} · Expired {formatDate(doc.expiryDate!)}</p>
-                    <p className="text-xs text-orange-600 dark:text-orange-400 mt-0.5 font-medium">50% late fee applies in {daysUntilFee} days</p>
-                  </div>
-                  <Button size="sm" variant="outline" className="border-orange-300 text-orange-700 hover:bg-orange-50 dark:border-orange-800 dark:text-orange-400">Renew Now</Button>
-                </CardContent>
-              </Card>
-            )
-          })}
         </div>
-      )}
 
-      {/* Expiring soon */}
-      {expiringSoon.length > 0 && (
-        <div className="space-y-3">
-          <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400">
-            <AlertTriangleIcon className="size-5" />
-            <h2 className="font-semibold text-sm">Expiring Soon</h2>
+        {/* Filters */}
+        <div className="flex gap-2">
+          {filters.map((f) => (
+            <button
+              key={f.value}
+              onClick={() => setFilter(f.value)}
+              className={cn(
+                "flex items-center gap-1.5 rounded-xl px-3.5 py-1.5 text-xs font-medium transition-all",
+                filter === f.value
+                  ? "bg-portal-primary text-white shadow-sm"
+                  : "bg-card border border-border/50 text-muted-foreground hover:text-foreground hover:border-portal-primary/30"
+              )}
+            >
+              {f.label}
+              <Badge variant="outline" className={cn(
+                "ml-0.5 h-4 min-w-4 px-1 text-[10px] border-0",
+                filter === f.value ? "bg-white/20 text-white" : "bg-muted text-muted-foreground"
+              )}>
+                {counts[f.value as keyof typeof counts]}
+              </Badge>
+            </button>
+          ))}
+        </div>
+
+        {/* Applications */}
+        {filtered.length === 0 ? (
+          <div className="text-center py-16 text-muted-foreground">
+            <InboxIcon className="size-10 mx-auto mb-3 opacity-30" />
+            <p className="font-medium">{search ? `No results for "${search}"` : "No applications found"}</p>
+            <p className="text-sm mt-1">{search ? "Try a different search term" : "Start by browsing available services"}</p>
           </div>
-          {expiringSoon.map((doc) => {
-            const daysLeft = Math.ceil((new Date(doc.expiryDate!).getTime() - now.getTime()) / (1000 * 60 * 60 * 24))
-            return (
-              <Card key={doc.id} className="border-amber-200 dark:border-amber-900/50">
-                <CardContent className="flex items-center gap-4 p-4">
-                  <div className="flex-1">
-                    <p className="font-medium text-sm">{doc.description}</p>
-                    <p className="text-xs text-muted-foreground">{doc.documentNumber} · Expires {formatDate(doc.expiryDate!)}</p>
-                  </div>
-                  <Badge variant="outline" className="border-0 bg-amber-100 text-amber-800 dark:bg-amber-900/40 dark:text-amber-400 shrink-0">{daysLeft}d left</Badge>
-                  <Button size="sm" variant="outline">Renew</Button>
-                </CardContent>
-              </Card>
-            )
-          })}
-        </div>
-      )}
-
-      {/* Applications */}
-      <div className="space-y-3">
-        <h2 className="font-semibold text-sm text-muted-foreground">Applications</h2>
-        {apps.length === 0 ? (
-          <EmptyState title="No applications yet" description="Start by browsing available services" actionLabel="Browse Services" onAction={() => window.location.href = "/portal"} />
         ) : (
-          apps.map((app) => (
-            <Card key={app.id} className="hover:shadow-sm transition-shadow">
-              <CardContent className="flex items-center gap-4 p-4">
-                <div className="flex-1">
-                  <p className="font-medium text-sm">{app.typeName}</p>
-                  <p className="text-muted-foreground text-xs">{app.referenceNumber} &middot; Submitted {formatDate(app.submittedDate)}</p>
-                </div>
-                <StatusBadge status={app.status} />
-                <Button variant="outline" size="sm" asChild>
-                  <Link to={`/portal/licenses/${app.id}`}>View</Link>
-                </Button>
-              </CardContent>
-            </Card>
-          ))
+          <div className="space-y-4">
+            {filtered.map((app) => (
+              <Link key={app.id} to={`/portal/licenses/${app.id}`}>
+                <Card className="group border-border/50 bg-card shadow-sm overflow-hidden transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md hover:border-portal-primary/25">
+                  <CardContent className="flex items-center gap-4 p-4">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-portal-primary/10 transition-colors group-hover:bg-portal-primary">
+                      <FileTextIcon className="size-4 text-portal-primary group-hover:text-white transition-colors" />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm">{app.typeName}</p>
+                      <p className="text-muted-foreground text-xs mt-0.5">
+                        <span className="font-mono">{app.referenceNumber}</span>
+                        <span className="mx-1.5">·</span>
+                        {formatDate(app.submittedDate)}
+                      </p>
+                    </div>
+                    <StatusBadge status={app.status} />
+                    <ArrowRightIcon className="size-4 text-muted-foreground/40 group-hover:text-portal-primary transition-colors shrink-0" />
+                  </CardContent>
+                </Card>
+              </Link>
+            ))}
+          </div>
         )}
       </div>
     </div>

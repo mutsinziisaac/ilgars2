@@ -23,15 +23,15 @@ interface AuthContextType extends AuthState {
 
 const ADMIN_USER: User = {
   id: "admin-001",
-  name: "Sarah Nakamya",
-  email: "sarah.nakamya@ilgars.gov",
+  name: "Ana Machel",
+  email: "ana.machel@ilgars.gov.mz",
   role: "admin",
 }
 
 const CITIZEN_USER: User = {
   id: "citizen-001",
-  name: "James Ochieng",
-  email: "james.ochieng@email.com",
+  name: "Carlos Mondlane",
+  email: "carlos.mondlane@email.com",
   role: "citizen",
 }
 

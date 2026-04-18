@@ -241,7 +241,7 @@ export interface IssuedTicket {
   country: CountryCode
 }
 
-export type WalletTransactionType = "top_up" | "ticket_payment" | "subscription" | "auto_payment"
+export type WalletTransactionType = "top_up" | "ticket_payment" | "subscription" | "auto_payment" | "service_payment"
 
 export interface WalletTransaction {
   id: string
@@ -256,6 +256,32 @@ export interface ParkingSubscription {
   zoneId: string
   zoneName: string
   plan: "weekly" | "monthly"
+  amount: number
+  startDate: string
+  endDate: string
+  status: "active" | "expired" | "cancelled"
+}
+
+export interface BusTaxiPark {
+  id: string
+  name: string
+  code: string
+  type: "bus" | "taxi" | "mixed"
+  monthlyRate: number
+  currency: string
+  capacity: number
+  occupied: number
+  district: string
+  country: CountryCode
+  coordinates?: [number, number][]
+}
+
+export interface BusTaxiParkSubscription {
+  id: string
+  parkId: string
+  parkName: string
+  parkType: "bus" | "taxi" | "mixed"
+  months: number
   amount: number
   startDate: string
   endDate: string
@@ -280,6 +306,12 @@ export interface DashboardStats {
 
 export type TransportLicenseCategory = "psv" | "other"
 
+export interface TransportTonnageRate {
+  min: number
+  max: number | null
+  fee: number
+}
+
 export interface TransportLicenseType {
   id: string
   code: string
@@ -287,6 +319,7 @@ export interface TransportLicenseType {
   description: string
   category: TransportLicenseCategory
   fixedFee: number
+  tonnageRates?: TransportTonnageRate[]
   frequency: "annual"
   icon: string
   attachments: string[]

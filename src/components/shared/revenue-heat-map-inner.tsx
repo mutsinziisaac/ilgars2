@@ -20,7 +20,7 @@ function FitBounds({ data }: Pick<RevenueHeatMapProps, "data">) {
   const map = useMap()
   useEffect(() => {
     if (data.length > 0) {
-      map.fitBounds(data.map((d) => d.coordinates) as LatLngBoundsExpression, { padding: [40, 40], maxZoom: 8 })
+      map.fitBounds(data.map((d) => d.coordinates) as LatLngBoundsExpression, { padding: [18, 18], maxZoom: 10 })
     }
   }, [data, map])
   return null
@@ -39,7 +39,7 @@ export default function RevenueHeatMapInner({ data, formatValue }: RevenueHeatMa
 
   return (
     <div className="relative h-full w-full">
-      <MapContainer center={[1.3733, 32.2903]} zoom={7} className="h-full w-full rounded-xl" style={{ minHeight: 460 }} zoomControl={false}>
+      <MapContainer center={[-19.1164, 35.5296]} zoom={8} className="h-full w-full rounded-xl" style={{ minHeight: 460 }} zoomControl={false}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
           url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"

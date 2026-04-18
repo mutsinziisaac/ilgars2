@@ -5,7 +5,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import { getUnitById, getUnitChildren } from "@/data/admin-units"
+import { getAdminUnitById, getAdminUnitChildren } from "@/data/admin-units"
 import { toast } from "sonner"
 
 export const Route = createFileRoute("/admin/admin-units/$unitId")({
@@ -15,11 +15,11 @@ export const Route = createFileRoute("/admin/admin-units/$unitId")({
 function EditAdminUnit() {
   const { unitId } = Route.useParams()
   const navigate = useNavigate()
-  const unit = getUnitById(unitId)
+  const unit = getAdminUnitById(unitId)
 
   const [name, setName] = useState(unit?.name ?? "")
   const [code, setCode] = useState(unit?.code ?? "")
-  const children = unit ? getUnitChildren(unit.id) : []
+  const children = unit ? getAdminUnitChildren(unit.id) : []
 
   if (!unit) {
     return <div className="p-6">Unit not found</div>

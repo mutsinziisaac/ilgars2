@@ -10,36 +10,14 @@ function makeTargets(): RevenueTarget[] {
 
   const stationConfigs: { country: CountryCode; stations: { id: string; name: string }[]; baseTarget: number }[] = [
     {
-      country: "UG",
-      baseTarget: 25000000,
+      country: "MZ",
+      baseTarget: 3800000,
       stations: [
-        { id: "st-ug-001", name: "Kampala City Hall" },
-        { id: "st-ug-002", name: "Nakasero Revenue Centre" },
-        { id: "st-ug-003", name: "Kawempe Sub-County Office" },
-        { id: "st-ug-004", name: "Wakiso District Headquarters" },
-        { id: "st-ug-006", name: "Mukono Municipal Council" },
-      ],
-    },
-    {
-      country: "KE",
-      baseTarget: 800000,
-      stations: [
-        { id: "st-ke-001", name: "Nairobi County Revenue Office" },
-        { id: "st-ke-002", name: "Westlands Sub-County Office" },
-        { id: "st-ke-004", name: "Mombasa County Hall" },
-        { id: "st-ke-005", name: "Kisumu County Office" },
-        { id: "st-ke-006", name: "Nakuru County Revenue" },
-      ],
-    },
-    {
-      country: "GH",
-      baseTarget: 45000,
-      stations: [
-        { id: "st-gh-001", name: "Accra Metropolitan Assembly" },
-        { id: "st-gh-002", name: "Tema Revenue Centre" },
-        { id: "st-gh-003", name: "Kumasi Metropolitan Assembly" },
-        { id: "st-gh-004", name: "Tamale Metropolitan Assembly" },
-        { id: "st-gh-005", name: "Cape Coast Metropolitan Assembly" },
+        { id: "st-mz-001", name: "Conselho Municipal de Maputo" },
+        { id: "st-mz-002", name: "Centro de Receitas de Matola" },
+        { id: "st-mz-003", name: "Conselho Municipal da Beira" },
+        { id: "st-mz-004", name: "Conselho Municipal de Nampula" },
+        { id: "st-mz-005", name: "Centro de Receitas de Xai-Xai" },
       ],
     },
   ]
@@ -130,7 +108,6 @@ export function getMonthlyTargetVsActual(country: CountryCode): { month: string;
   })
 }
 
-// ── Uganda Local Government Revenue Performance ─────────────────────
 export interface LGRevenuePerformance {
   id: string
   name: string
@@ -140,31 +117,21 @@ export interface LGRevenuePerformance {
   ratio: number // actual / target
 }
 
-const ugandaLGData: { id: string; name: string; coordinates: [number, number]; baseTarget: number; achievement: number }[] = [
-  { id: "ug-d-001", name: "Kampala Capital City", coordinates: [0.3136, 32.5811], baseTarget: 48_000_000, achievement: 1.08 },
-  { id: "ug-d-002", name: "Wakiso", coordinates: [0.2630, 32.4467], baseTarget: 22_000_000, achievement: 0.87 },
-  { id: "ug-d-003", name: "Mukono", coordinates: [0.3533, 32.7554], baseTarget: 12_000_000, achievement: 0.72 },
-  { id: "ug-d-004", name: "Jinja", coordinates: [0.4244, 33.2041], baseTarget: 9_500_000, achievement: 0.91 },
-  { id: "ug-d-005", name: "Entebbe Municipality", coordinates: [0.0512, 32.4637], baseTarget: 8_200_000, achievement: 0.95 },
-  { id: "ug-lg-006", name: "Mbarara", coordinates: [-0.6132, 30.6545], baseTarget: 7_800_000, achievement: 0.68 },
-  { id: "ug-lg-007", name: "Gulu", coordinates: [2.7746, 32.2990], baseTarget: 5_200_000, achievement: 0.55 },
-  { id: "ug-lg-008", name: "Lira", coordinates: [2.2499, 32.5339], baseTarget: 4_800_000, achievement: 0.62 },
-  { id: "ug-lg-009", name: "Mbale", coordinates: [1.0647, 34.1754], baseTarget: 6_100_000, achievement: 0.78 },
-  { id: "ug-lg-010", name: "Fort Portal", coordinates: [0.6710, 30.2750], baseTarget: 4_500_000, achievement: 0.83 },
-  { id: "ug-lg-011", name: "Masaka", coordinates: [-0.3136, 31.7350], baseTarget: 5_600_000, achievement: 0.74 },
-  { id: "ug-lg-012", name: "Soroti", coordinates: [1.7150, 33.6111], baseTarget: 3_900_000, achievement: 0.59 },
-  { id: "ug-lg-013", name: "Arua", coordinates: [3.0200, 30.9110], baseTarget: 4_100_000, achievement: 0.51 },
-  { id: "ug-lg-014", name: "Hoima", coordinates: [1.4314, 31.3522], baseTarget: 5_000_000, achievement: 0.88 },
-  { id: "ug-lg-015", name: "Kabale", coordinates: [-1.2490, 29.9900], baseTarget: 3_400_000, achievement: 0.65 },
-  { id: "ug-lg-016", name: "Tororo", coordinates: [0.6930, 34.1810], baseTarget: 3_200_000, achievement: 0.71 },
-  { id: "ug-lg-017", name: "Kasese", coordinates: [0.1870, 30.0886], baseTarget: 4_300_000, achievement: 0.76 },
-  { id: "ug-lg-018", name: "Mityana", coordinates: [0.4175, 32.0233], baseTarget: 3_000_000, achievement: 0.82 },
-  { id: "ug-lg-019", name: "Iganga", coordinates: [0.6092, 33.4686], baseTarget: 3_500_000, achievement: 0.63 },
-  { id: "ug-lg-020", name: "Ntungamo", coordinates: [-0.8800, 30.2644], baseTarget: 2_800_000, achievement: 0.58 },
+const mozambiqueLGData: { id: string; name: string; coordinates: [number, number]; baseTarget: number; achievement: number }[] = [
+  { id: "mz-lg-001", name: "Maputo", coordinates: [-25.9692, 32.5732], baseTarget: 6_400_000, achievement: 1.06 },
+  { id: "mz-lg-002", name: "Matola", coordinates: [-25.9622, 32.4589], baseTarget: 4_900_000, achievement: 0.93 },
+  { id: "mz-lg-003", name: "Beira", coordinates: [-19.8436, 34.8389], baseTarget: 3_600_000, achievement: 0.88 },
+  { id: "mz-lg-004", name: "Nampula", coordinates: [-15.1165, 39.2666], baseTarget: 3_200_000, achievement: 0.91 },
+  { id: "mz-lg-005", name: "Xai-Xai", coordinates: [-25.0519, 33.6443], baseTarget: 1_450_000, achievement: 0.84 },
+  { id: "mz-lg-006", name: "Chimoio", coordinates: [-19.1164, 33.4833], baseTarget: 1_820_000, achievement: 0.86 },
+  { id: "mz-lg-007", name: "Quelimane", coordinates: [-17.8786, 36.8883], baseTarget: 1_730_000, achievement: 0.8 },
+  { id: "mz-lg-008", name: "Tete", coordinates: [-16.1564, 33.5867], baseTarget: 1_980_000, achievement: 0.83 },
+  { id: "mz-lg-009", name: "Nacala", coordinates: [-14.5428, 40.6872], baseTarget: 1_560_000, achievement: 0.9 },
+  { id: "mz-lg-010", name: "Inhambane", coordinates: [-23.8650, 35.3833], baseTarget: 1_240_000, achievement: 0.79 },
 ]
 
-export function getUgandaLGRevenue(): LGRevenuePerformance[] {
-  return ugandaLGData.map((lg) => ({
+export function getMozambiqueLGRevenue(): LGRevenuePerformance[] {
+  return mozambiqueLGData.map((lg) => ({
     id: lg.id,
     name: lg.name,
     coordinates: lg.coordinates,

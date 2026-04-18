@@ -5,9 +5,7 @@ import type { EnforcementHeatMapProps } from "./enforcement-heat-map"
 import type { LatLngBoundsExpression } from "leaflet"
 
 const COUNTRY_CENTERS: Record<string, { center: [number, number]; zoom: number }> = {
-  UG: { center: [0.3136, 32.5811], zoom: 12 },
-  KE: { center: [-1.2864, 36.8172], zoom: 12 },
-  GH: { center: [5.6037, -0.1870], zoom: 11 },
+  MZ: { center: [-25.9688, 32.5739], zoom: 12 },
 }
 
 const PRIORITY_STYLES: Record<string, { color: string; radius: number; opacity: number }> = {
@@ -21,13 +19,13 @@ function FitBounds({ cases }: Pick<EnforcementHeatMapProps, "cases">) {
   const map = useMap()
   useEffect(() => {
     const pts = cases.filter((c) => c.coordinates).map((c) => c.coordinates!)
-    if (pts.length > 0) map.fitBounds(pts as LatLngBoundsExpression, { padding: [40, 40], maxZoom: 14 })
+    if (pts.length > 0) map.fitBounds(pts as LatLngBoundsExpression, { padding: [18, 18], maxZoom: 15 })
   }, [cases, map])
   return null
 }
 
 export default function EnforcementHeatMapInner({ cases, country }: EnforcementHeatMapProps) {
-  const { center, zoom } = COUNTRY_CENTERS[country] ?? COUNTRY_CENTERS.UG
+  const { center, zoom } = COUNTRY_CENTERS[country] ?? COUNTRY_CENTERS.MZ
   const mappable = cases.filter((c) => c.coordinates)
 
   return (

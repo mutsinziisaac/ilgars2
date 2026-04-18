@@ -14,44 +14,18 @@ export interface CountryDisplayConfig extends CountryConfig {
 }
 
 export const COUNTRY_CONFIGS: Record<CountryCode, CountryDisplayConfig> = {
-  UG: {
-    ...COUNTRIES.UG,
+  MZ: {
+    ...COUNTRIES.MZ,
     hierarchyLabels: {
-      level0: "District",
-      level1: "Division / Municipality",
-      level2: "Parish / Ward",
-      level3: "Village / Cell",
+      level0: "Província",
+      level1: "Distrito",
+      level2: "Posto Administrativo",
+      level3: "Localidade",
     },
-    capitalCity: "Kampala",
-    timezone: "Africa/Kampala",
+    capitalCity: "Maputo",
+    timezone: "Africa/Maputo",
     dateFormat: "dd/MM/yyyy",
-    phonePrefix: "+256",
-  },
-  KE: {
-    ...COUNTRIES.KE,
-    hierarchyLabels: {
-      level0: "County",
-      level1: "Sub-County",
-      level2: "Ward",
-      level3: "Village / Estate",
-    },
-    capitalCity: "Nairobi",
-    timezone: "Africa/Nairobi",
-    dateFormat: "dd/MM/yyyy",
-    phonePrefix: "+254",
-  },
-  GH: {
-    ...COUNTRIES.GH,
-    hierarchyLabels: {
-      level0: "Region",
-      level1: "Metropolitan / Municipal District",
-      level2: "Town / Area Council",
-      level3: "Electoral Area / Zone",
-    },
-    capitalCity: "Accra",
-    timezone: "Africa/Accra",
-    dateFormat: "dd/MM/yyyy",
-    phonePrefix: "+233",
+    phonePrefix: "+258",
   },
 }
 

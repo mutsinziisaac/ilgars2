@@ -167,7 +167,7 @@ This involves creating the actual administration unit names and their associated
 |  Administrative Unit Name:                                               Administrative Unit Code:		Effective Date:  dd/mmm/yyyy Administrative Unit Name Administrative Unit Code Effective Date Modify  |
 |  Administrative Unit Name:                                               Administrative Unit Code:		Effective Date:  dd/mmm/yyyy Administrative Unit Name Administrative Unit Code Effective Date Modify  |
 |  Administrative Unit Name:                                               Administrative Unit Code:		Effective Date:  dd/mmm/yyyy Administrative Unit Name Administrative Unit Code Effective Date Modify  |
-|  Administrative Unit Details S/N Administrative Unit title (level 1 )   District Administrative Unit title (level 2  ) Division Administrative Unit title (level 3   ) Parish Administrative Unit title (level N ) Village Modify Kampala Nakawa Ntinda Ministers Village Kampala Nakawa Ntinda UNEB Kampala Nakawa Kitintale Luzira Kampala Makindye Kampala Makindye  Kampala Makindye  Kampala Makindye  Kampala Lubaga Kampala Lubaga  |
+|  Administrative Unit Details S/N Administrative Unit title (level 1 )   Província Administrative Unit title (level 2  ) Distrito Administrative Unit title (level 3   ) Posto Administrativo Administrative Unit title (level N ) Localidade Modify Maputo Cidade KaMpfumo Central Ministers Maputo Cidade KaMpfumo Alto Maé Beira Sofala Manga Inhamízua Matola Maputo Machava Patriota Nampula Nampula Central Muatala Xai-Xai Gaza Chongoene Patrice Lumumba  |
 
 6.2.2 Process
 
@@ -175,11 +175,11 @@ Step 1: The Admin shall access the screen for Jurisdiction / Segment / Zone Crea
 
 Step 2: The screen shall already be having the administrative unit hierarchy name starting with the highest up to the lowest.
 
-Step 3: The Admin shall provide the Administrative unit name starting with the highest level e.g District name
+Step 3: The Admin shall provide the Administrative unit name starting with the highest level e.g. Província name.
 
-Step 4: The admin shall then provide the Second administrative level names associated with the first level. E.g Under Kampala District, then provide the Divisions , Nakawa , Rubaga , Makindye etch
+Step 4: The admin shall then provide the second administrative level names associated with the first level. E.g. under Maputo Cidade Province, then provide the districts and postos administrativos.
 
-Step 5: The admin shall then provide the third administrative level names associated with the first level. E.g Kampala\>\> Nakawa \>\>  *Ntinda , Bukoto etc*
+Step 5: The admin shall then provide the third administrative level names associated with the first level. E.g. Maputo Cidade \>\> KaMpfumo \>\> *Central, Alto Maé, Malhangalene etc.*
 
 Step 6: The Admin shall continue mapping upto the lowest admin level.
 
@@ -193,7 +193,7 @@ Admin units created and well mapped to each other.
 
 ## 6.3. Creation of Revenue Administration Station
 
-The Revenue Administration Station are used by the Revenue body of the country to effectively execute its administrative mandate. A Revenue Administration station is a group of administration units put together and allocated to a staff to monitor taxpayer in the associated group of administrative units. E.g.  Metropolitan Station comprising of Kampala, Mukono and Wakiso.
+The Revenue Administration Station are used by the Revenue body of the country to effectively execute its administrative mandate. A Revenue Administration station is a group of administration units put together and allocated to a staff to monitor taxpayers in the associated group of administrative units. E.g. a Metropolitan Station comprising of Maputo, Matola and Marracuene.
 
 6.3.1 Input
 
@@ -217,9 +217,9 @@ Further One administrative unit can be mapped to separate station  but the separ
 
 | Station | District | Division |
 | :---- | :---- | :---- |
-| Metropolitan | Wakiso | All |
-|  | Kampala | Makindye |
-| Bankers Zone | Kampala | Nakawa Central |
+| Metropolitan | Marracuene | All |
+|  | Maputo | KaMpfumo |
+| Bankers Zone | Maputo | Baixa Central |
 
 Step 4: The Admin the above action for each station created and shall save and submit the station details.
 
@@ -313,7 +313,7 @@ The Application for a Permit / License shall be done by the client online or ini
 | ----- | ----- | ----- |
 | 1 | Administration Unit management | Creation of Administrative Units. Jurisdiction / Segment mapping. Registration and Allocation of Clients / Staff to Segments. |
 | 2 | Licensing | Applications Issuance of Permits Issuance of Licenses |
-| 3 | Transport | Creation and Allocation of Routes. Creation and gazettement of Parks Street Parking Transport related Licensing(PSV / PMO) Vehicle registration Other Local motive registration |
+| 3 | Transport | Creation and allocation of routes. Creation and gazettement of parks, street parking, transport-related licensing (chapa, taxi, machimbombo and motorizada), vehicle registration and other local transport registration |
 | 4 | Property Management | Property registration Issuance of Property Ownership Titles Property Rent Ground Rent Occupation Permits Property Transfers and associated fees |
 | 5 | Natural Resources | Natural resources registration Royalties Assessment and Collection |
 | 6 | Sanitation | Garbage management Street cleaning Sewage management |

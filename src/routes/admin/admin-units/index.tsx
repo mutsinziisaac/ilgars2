@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
 import { useAuth } from "@/lib/auth-context"
 import { COUNTRIES } from "@/lib/constants"
-import { getAdminUnits, getUnitChildren } from "@/data/admin-units"
+import { getAdminUnits, getAdminUnitChildren } from "@/data/admin-units"
 import type { AdminUnit } from "@/data/types"
 import { PlusIcon, ChevronRightIcon, ChevronDownIcon, GripVerticalIcon, TrashIcon, PencilIcon, SearchIcon } from "lucide-react"
 import { toast } from "sonner"
@@ -119,7 +119,7 @@ function AdminUnitsPage() {
 
 function UnitRow({ unit, level }: { unit: AdminUnit; level: number }) {
   const [expanded, setExpanded] = useState(false)
-  const children = expanded ? getUnitChildren(unit.id) : []
+  const children = expanded ? getAdminUnitChildren(unit.id) : []
 
   return (
     <>

@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -10,9 +10,10 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog"
 import { useAuth } from "@/lib/auth-context"
 import {
-  getWalletBalance, setWalletBalance, getAutoPay, setAutoPay,
-  getWalletTransactions, addWalletTransaction,
+  getWalletBalance, getAutoPay, setAutoPay,
+  getWalletTransactions, topUpWallet,
   getSubscriptions, addSubscription, SUBSCRIPTION_PRICES,
+  spendWallet,
 } from "@/data/parking"
 import { formatCurrencyFull } from "@/lib/format"
 import type { ParkingZone } from "@/data/types"
@@ -23,7 +24,7 @@ import {
 } from "lucide-react"
 import { toast } from "sonner"
 
-export function WalletTab({ zones }: { zones: ParkingZone[] }) {
+export function WalletTab({ zones, refreshKey, onWalletChange }: { zones: ParkingZone[]; refreshKey?: number; onWalletChange?: (balance: number) => void }) {
   const { isAuthenticated, country } = useAuth()
   const [balance, setBalance] = useState(getWalletBalance)
   const [autoPay, setAutoPayState] = useState(getAutoPay)
@@ -36,12 +37,17 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
   const [subZone, setSubZone] = useState("")
   const [subPlan, setSubPlan] = useState<"weekly" | "monthly">("weekly")
 
+  useEffect(() => {
+    setBalance(getWalletBalance())
+    setTransactions(getWalletTransactions())
+  }, [refreshKey])
+
   if (!isAuthenticated) {
     return (
       <Card>
         <CardContent className="py-16 text-center space-y-3">
           <LogInIcon className="mx-auto size-10 text-muted-foreground" />
-          <p className="text-muted-foreground">Sign in to access your parking wallet</p>
+          <p className="text-muted-foreground">Sign in to access your wallet and saved payment balance</p>
           <Button variant="outline" onClick={() => (window.location.href = "/login")}><LogInIcon className="mr-1.5 size-4" /> Sign In</Button>
         </CardContent>
       </Card>
@@ -51,12 +57,10 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
   const handleTopUp = () => {
     const amt = parseInt(topUpAmount)
     if (!amt || amt <= 0) return
-    const newBal = balance + amt
-    setWalletBalance(newBal)
-    setBalance(newBal)
-    const tx = { id: `wt-${Date.now()}`, type: "top_up" as const, amount: amt, date: new Date().toISOString(), description: `Wallet top-up via ${topUpMethod.replace(/_/g, " ")}` }
-    addWalletTransaction(tx)
+    const topUp = topUpWallet(amt, topUpMethod.replace(/_/g, " "))
+    setBalance(topUp.balance)
     setTransactions(getWalletTransactions())
+    onWalletChange?.(topUp.balance)
     setShowTopUp(false)
     setTopUpAmount("")
     toast.success(`${formatCurrencyFull(amt, country)} added to wallet!`)
@@ -72,18 +76,14 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
     if (subPlan === "weekly") end.setDate(end.getDate() + 7)
     else end.setMonth(end.getMonth() + 1)
 
-    if (balance < amount) { toast.error("Insufficient wallet balance"); return }
-
-    const newBal = balance - amount
-    setWalletBalance(newBal)
-    setBalance(newBal)
+    const walletSpend = spendWallet(amount, `${subPlan} subscription — ${zone.name}`, "subscription")
+    if (!walletSpend.success) { toast.error("Insufficient wallet balance"); return }
+    setBalance(walletSpend.balance)
+    onWalletChange?.(walletSpend.balance)
 
     const sub = { id: `ps-${Date.now()}`, zoneId: zone.id, zoneName: zone.name, plan: subPlan, amount, startDate: start.toISOString().slice(0, 10), endDate: end.toISOString().slice(0, 10), status: "active" as const }
     addSubscription(sub)
     setSubs(getSubscriptions())
-
-    const tx = { id: `wt-${Date.now()}`, type: "subscription" as const, amount: -amount, date: new Date().toISOString(), description: `${subPlan} subscription — ${zone.name}` }
-    addWalletTransaction(tx)
     setTransactions(getWalletTransactions())
 
     setShowSubscribe(false)
@@ -120,7 +120,7 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
             </Button>
             <div className="flex items-center gap-2">
               <Switch checked={autoPay} onCheckedChange={toggleAutoPay} />
-              <Label className="text-xs flex items-center gap-1"><ZapIcon className="size-3" /> Auto-pay tickets</Label>
+              <Label className="text-xs flex items-center gap-1"><ZapIcon className="size-3" /> Auto-pay parking tickets</Label>
             </div>
           </div>
         </CardContent>
@@ -129,7 +129,7 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
       {/* Subscriptions */}
       <div>
         <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold">Zone Subscriptions</h3>
+          <h3 className="font-semibold">Parking Subscriptions</h3>
           <Button variant="outline" size="sm" onClick={() => setShowSubscribe(true)}>
             <PlusIcon className="mr-1 size-3.5" /> Subscribe to Zone
           </Button>
@@ -196,7 +196,7 @@ export function WalletTab({ zones }: { zones: ParkingZone[] }) {
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>Top Up Wallet</DialogTitle>
-            <DialogDescription>Add funds to your parking wallet</DialogDescription>
+            <DialogDescription>Add funds for permits, licenses, parking, property, and other payments</DialogDescription>
           </DialogHeader>
           <div className="space-y-4">
             <div className="flex flex-wrap gap-2">
